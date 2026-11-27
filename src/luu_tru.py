@@ -12,7 +12,7 @@ import yaml
 
 from src import log
 
-TAI_KHOAN_TAM = "chung"  # ca và log ghi trước khi có đăng nhập
+TAI_KHOAN_TAM = "chung"  # tài khoản khách: người chưa chọn bác sĩ; trùng auth.KHACH, không có lịch đo
 MAX_NHO_FILE = 5000
 
 BANG = """

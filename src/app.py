@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src import auth, do_luong, luu_tru
@@ -89,21 +89,14 @@ app = FastAPI(title="OrderLens (demo)", lifespan=lifespan)
 
 
 @app.middleware("http")
-async def _bat_dang_nhap(request: Request, call_next):
-    """Mọi đường dẫn đều cần đăng nhập, trừ trang đăng nhập."""
-    if request.url.path == "/dang-nhap":
-        return await call_next(request)
-    tai_khoan = auth.doc_phien(request.cookies.get(auth.COOKIE))
-    if tai_khoan is None:
-        if request.url.path == "/":
-            return RedirectResponse("/dang-nhap", status_code=303)
-        return JSONResponse({"detail": "Cần đăng nhập."}, status_code=401)
-    request.state.tai_khoan = tai_khoan
+async def _tai_khoan_tu_cookie(request: Request, call_next):
+    """Không đăng nhập: tài khoản là lựa chọn nhớ trong cookie, mặc định là khách."""
+    request.state.tai_khoan = auth.tai_khoan_tu_cookie(request.cookies.get(auth.COOKIE))
     return await call_next(request)
 
 
 # chỉ nhận Host đã khai báo: chặn DNS rebinding (trang lạ gọi /check tốn khóa OpenAI, hoặc ghi log giả).
-# Thêm sau cùng để chạy trước đăng nhập. Bản host khai báo tên miền trong ALLOWED_HOSTS (cách nhau bằng dấu phẩy).
+# Thêm sau cùng để chạy trước middleware tài khoản. Bản host khai báo tên miền trong ALLOWED_HOSTS (cách nhau bằng dấu phẩy).
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=[
     "127.0.0.1", "localhost", *(h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip())])
 
@@ -113,32 +106,17 @@ async def _bad_body(_req: Request, _exc):
     return JSONResponse({"detail": "Dữ liệu gửi lên phải là một đối tượng JSON."}, status_code=422)
 
 
-@app.get("/dang-nhap")
-def trang_dang_nhap(request: Request):
-    if auth.doc_phien(request.cookies.get(auth.COOKIE)):
-        return RedirectResponse("/", status_code=303)
-    return FileResponse(ROOT / "web" / "dang-nhap.html")
-
-
-@app.post("/dang-nhap")
-def dang_nhap(request: Request, body: dict = Body(...)):
-    if not auth.da_cau_hinh():
-        raise HTTPException(503, "Hệ thống chưa được cấu hình đăng nhập.")
-    if body.get("cam_ket") is not True:
-        _fail("Cần xác nhận chỉ nhập dữ liệu giả.")
+@app.post("/chon-tai-khoan")
+def chon_tai_khoan(request: Request, body: dict = Body(...)):
     tai_khoan = body.get("tai_khoan")
-    if not auth.dung_mat_khau(tai_khoan, body.get("mat_khau")):
-        raise HTTPException(401, "Sai tài khoản hoặc mật khẩu.")
+    if tai_khoan not in (*auth.CHON_DUOC, auth.KHACH):
+        _fail("Tài khoản không hợp lệ.")
     res = JSONResponse({"tai_khoan": tai_khoan})
-    res.set_cookie(auth.COOKIE, auth.tao_phien(tai_khoan), max_age=auth.THOI_HAN_S, httponly=True, samesite="lax",
-                   secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
-    return res
-
-
-@app.post("/dang-xuat")
-def dang_xuat():
-    res = JSONResponse({"dang_xuat": True})
-    res.delete_cookie(auth.COOKIE)
+    if tai_khoan == auth.KHACH:
+        res.delete_cookie(auth.COOKIE)
+    else:
+        res.set_cookie(auth.COOKIE, tai_khoan, max_age=auth.THOI_HAN_S, httponly=True, samesite="lax",
+                       secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
     return res
 
 

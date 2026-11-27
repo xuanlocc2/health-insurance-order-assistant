@@ -51,8 +51,14 @@ header{background:#fff;border-bottom:1px solid #eee}
 header .wrap{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .hctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-sm)}
 .hctl select{max-width:440px;padding:3px 6px}
-.tkhoan{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm)}
-.tkhoan b{color:var(--blue-d)}
+.tkhoan{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);position:relative}
+#tkpop{position:absolute;right:0;top:100%;margin-top:4px;z-index:50;min-width:210px;background:#fff;border:1px solid #bbb;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;gap:4px}
+#tkpop[hidden]{display:none}
+#tkpop .tkt{font-size:var(--fs-sm);color:#666;padding:2px 4px}
+#tkpop button{text-align:left;width:100%}
+#tkpop button.sel{background:var(--blue-d);color:#fff;border-color:var(--blue-d)}
+#tkpop .tkk{margin-top:2px;border-style:dashed}
+body.dang-do #tkbtn{opacity:.45;cursor:not-allowed}
 .tkhoan button{border:1px solid #ccc;border-radius:2px;background:#fff;padding:3px 9px;font-size:var(--fs-sm);cursor:pointer}
 /* buổi đo Before/After */
 body.dang-do .hctl,body.dang-do .x,body.dang-do [data-xnthem],body.dang-do #icdin{display:none}
@@ -231,7 +237,8 @@ input.sai,.pf input.sai{border-color:var(--no);background:var(--no-bg)}
     <span class="seg" id="mode"><button data-m="1">Bác sĩ tự nhập</button><button data-m="0">Ca có sẵn</button></span>
     <select id="ca" aria-label="Ca mẫu"></select>
   </div>
-  <div class="tkhoan"><button type="button" id="vaodo" hidden>Vào buổi đo</button><b id="tk"></b><button type="button" id="dxuat">Đăng xuất</button></div>
+  <div class="tkhoan"><button type="button" id="vaodo" hidden>Vào buổi đo</button><button type="button" id="tkbtn" aria-haspopup="true" aria-expanded="false">Khách ▾</button>
+    <div id="tkpop" role="menu" hidden><div class="tkt">Chọn tài khoản</div><button type="button" role="menuitem" data-tk="bs01">Bác sĩ 1</button><button type="button" role="menuitem" data-tk="bs02">Bác sĩ 2</button><button type="button" role="menuitem" data-tk="bs03">Bác sĩ 3</button><button type="button" role="menuitem" data-tk="bs04">Bác sĩ 4</button><button type="button" role="menuitem" data-tk="bs05">BS Trung (xem ca, không tính vào số đo)</button><button type="button" role="menuitem" data-tk="chung" class="tkk">Khách (không tính vào số đo)</button></div></div>
 </div></header>
 <div class="doman" id="doman" hidden></div>
 <div class="wrap" id="app">
@@ -327,7 +334,6 @@ function highlight(text,qs){
 }
 const post=async(url,body,method="POST",keepalive=false)=>{
   const r=await fetch(url,{method,keepalive,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  if(r.status===401){ location.href="/dang-nhap"; throw new Error("Phiên đăng nhập đã hết hạn.") }
   const j=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(typeof j.detail==="string"?j.detail:"Lỗi "+r.status);
   return j;
@@ -788,8 +794,13 @@ document.addEventListener("click",e=>{ const p=$("gdp"), t=e.target;
   if(t.dataset.gdt){ gdTab=t.dataset.gdt; openGd(p._btn,(p.dataset.hl||"").split(",").filter(Boolean)); return }
   if(t.closest("[data-gdx]")||!t.closest("#gdp")) p.hidden=true; },true);
 
-fetch("/toi").then(r=>r.json()).then(j=>{$("tk").textContent=j.tai_khoan||""}).catch(()=>{});
-$("dxuat").addEventListener("click",()=>hangLuu.catch(()=>{}).then(()=>fetch("/dang-xuat",{method:"POST"})).finally(()=>{location.href="/dang-nhap"}));
+fetch("/toi").then(r=>r.json()).then(j=>{const tk=j.tai_khoan||"chung";
+  $("tkbtn").textContent=(tk==="chung"?"Khách":tk==="bs05"?"BS Trung":"Bác sĩ "+(+tk.slice(2)))+" ▾";
+  document.querySelectorAll("#tkpop [data-tk]").forEach(b=>b.classList.toggle("sel",b.dataset.tk===tk))}).catch(()=>{});
+$("tkbtn").addEventListener("click",e=>{e.stopPropagation(); if(document.body.classList.contains("dang-do")) return; /* đang đo: không đổi tài khoản, tránh mất ca đang tích */ const p=$("tkpop"); p.hidden=!p.hidden; $("tkbtn").setAttribute("aria-expanded",String(!p.hidden))});
+document.addEventListener("click",e=>{ if(!e.target.closest("#tkpop")){ $("tkpop").hidden=true; $("tkbtn").setAttribute("aria-expanded","false") } });
+$("tkpop").addEventListener("click",e=>{ const b=e.target.closest("[data-tk]"); if(!b) return;
+  luuNgay(); hangLuu.catch(()=>{}).then(()=>post("/chon-tai-khoan",{tai_khoan:b.dataset.tk})).then(()=>location.reload()).catch(err=>setErr("Không đổi được tài khoản: "+err.message)) });
 fetch("/gia-dinh").then(r=>r.json()).then(j=>{GD=j}).catch(()=>{});
 fetch("/danh-muc").then(r=>r.json()).then(j=>{dm=j; pkPhien++; if(cases.length) render()}).catch(()=>{}); // không có danh mục vẫn gõ tự do được
 fetch("/icd").then(r=>r.json()).then(j=>{icdList=j; icdTen={}; j.forEach(e=>{const m=e.ma.replace(/[*+]$/,""); if(!icdTen[m]) icdTen[m]=e.ten}); pkPhien++; if(cases.length) render()}).catch(()=>{});

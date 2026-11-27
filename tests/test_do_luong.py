@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from src import app as app_mod
 from src import do_luong, luu_tru, xuat_ket_qua
 
-MK = "mat-khau-gia"
 
 
 def ca(id_):
@@ -26,8 +25,6 @@ def moi_truong(tmp_path, monkeypatch):
     p = tmp_path / "bo-ca.yaml"
     p.write_text(yaml.safe_dump(BO, allow_unicode=True), encoding="utf-8")
     monkeypatch.setattr(do_luong, "BO_CA_PATH", p)
-    monkeypatch.setenv("MAT_KHAU_CHUNG", MK)
-    monkeypatch.setenv("KHOA_PHIEN", "k" * 40)
     monkeypatch.setitem(app_mod.state, "kho", luu_tru.KhoFile(tmp_path / "ca.yaml", tmp_path / "log.jsonl"))
     monkeypatch.setitem(app_mod.state, "check", lambda luot, rules, a1: {"dong": []})
     monkeypatch.setitem(app_mod.state, "rules", type("R", (), {"phien_ban_rule": "fake"})())
@@ -38,7 +35,7 @@ def moi_truong(tmp_path, monkeypatch):
 
 def bs(tk="bs01"):
     c = TestClient(app_mod.app, base_url="http://127.0.0.1")
-    assert c.post("/dang-nhap", json={"tai_khoan": tk, "mat_khau": MK, "cam_ket": True}).status_code == 200
+    c.cookies.set("tk", tk)  # bs05 không có trong danh sách chọn nên đặt cookie trực tiếp
     return c
 
 

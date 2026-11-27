@@ -40,11 +40,9 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setitem(app_mod.state, "model", None)
     monkeypatch.setitem(app_mod.state, "reasoning_effort", None)
     monkeypatch.setitem(app_mod.state, "lq", None)
-    monkeypatch.setenv("MAT_KHAU_CHUNG", "mat-khau-gia")
-    monkeypatch.setenv("KHOA_PHIEN", "k" * 40)
     # không dùng "with": bỏ qua lifespan (rules/engine thật có thể chưa có)
     c = TestClient(app_mod.app, base_url="http://127.0.0.1")
-    assert c.post("/dang-nhap", json={"tai_khoan": "bs01", "mat_khau": "mat-khau-gia", "cam_ket": True}).status_code == 200
+    assert c.post("/chon-tai-khoan", json={"tai_khoan": "bs01"}).status_code == 200
     c.calls = calls
     return c
 
