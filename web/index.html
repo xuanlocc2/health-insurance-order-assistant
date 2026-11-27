@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chỉ định dịch vụ · Trợ lý BHYT</title>
+<title>Chỉ định dịch vụ · OrderLens</title>
 <link rel="icon" href="data:,">
 <style>
 /* ===== THEME: bố cục và màu theo màn "Chỉ định dịch vụ" của EForm ===== */
@@ -593,7 +593,7 @@ function render(){
   document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",(b.dataset.m==="1")===tu));
   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   const ten=tab==="pk"?"Phiếu khám ngoại trú":"Chỉ định dịch vụ";
-  document.querySelector(".crumb").textContent=ten; document.title=ten+" · Trợ lý BHYT";
+  document.querySelector(".crumb").textContent=ten; document.title=ten+" · OrderLens";
   $("pid").innerHTML=pidHtml(c);
   const bd=$("dobar"); bd.hidden=!laDo();
   if(laDo()){ bd.className="dobar "+c.che_do; bd.innerHTML=`<b>Ca đo ${c.thu_tu}/${DO.tong}</b><span>${laTuTra()?"Tự tra: tra cứu theo cách bác sĩ quen dùng, không dùng công cụ AI.":"Dùng công cụ: bấm Kiểm tra BHYT, xem gợi ý rồi tự quyết định."}</span>`; }
