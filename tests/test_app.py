@@ -303,3 +303,46 @@ def test_check_so_khong_huu_han_422(client, so):
     body = json.dumps({**LUOT, "sinh_hieu": {"nhiet_do": 0}}).replace('"nhiet_do": 0', f'"nhiet_do": {so}')
     r = client.post("/check", content=body, headers={"content-type": "application/json"})
     assert r.status_code == 422 and not client.calls
+
+
+# ---------- trang /trich-rule (docs/14) ----------
+
+def test_trich_rule_can_dang_nhap(client):
+    khach = TestClient(app_mod.app, base_url="http://127.0.0.1")
+    r = khach.get("/trich-rule", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/dang-nhap"
+    assert khach.get("/trich-rule/du-lieu").status_code == 401
+    assert client.get("/trich-rule").status_code == 200
+
+
+def test_trich_rule_bao_cao_chi_nhan_ten_trong_thu_muc(client):
+    du_lieu = client.get("/trich-rule/du-lieu").json()
+    assert len(du_lieu["dich_vu"]) == 4 and du_lieu["co_the_chay"] is False
+    for ten in ("..%2F..%2Fdata%2Frules%2Fdieu-kien", "trich-rule-19990101-000000", "trich-rule-..%2Fx"):
+        assert client.get(f"/trich-rule/bao-cao/{ten}").status_code == 404
+    for b in du_lieu["bao_cao"]:  # báo cáo thật đã lưu: dựng lại được, mọi vế có vi_tri hoặc bị đánh dấu không nguyên văn
+        ket = client.get(f"/trich-rule/bao-cao/{b['ten']}").json()
+        d = next(iter(ket.values()))["lan"][0]
+        assert {"van_ban", "nhap", "kiem", "cham"} <= d.keys()
+
+
+def test_trich_rule_chay_khong_goi_mang(client, monkeypatch):
+    dk = app_mod._dieu_kien()
+    ma = "18.0052.0004"
+    nv = dk[ma]["nguyen_van"]
+    nhap = {"nhanh": [{"id": "n1", "trich": nv, "can_nguoi_duyet": False, "ly_do_duyet": None, "ve": [{
+        "id": "v1", "mo_ta": "x", "trich": "Không thanh toán khi", "loai": "khong_cung_luot", "gia_tri": ["02.0115.0005"],
+        "can_nguoi_duyet": False, "ly_do_duyet": None}]}], "tan_suat": [], "loai_tru": []}
+    cap = []
+    monkeypatch.setattr(app_mod.trich, "goi", lambda *a: (cap.append(a), (nhap, None))[1])
+    monkeypatch.setitem(app_mod.state, "trich_client", object())
+    assert client.post("/trich-rule/chay", json={"ma": ma}).status_code == 503  # chưa cấu hình live
+    monkeypatch.setitem(app_mod.state, "a1_mode", "live")
+    monkeypatch.setitem(app_mod.state, "model", "m")
+    assert client.post("/trich-rule/chay", json={"ma": "khong-co"}).status_code == 422
+    assert client.post("/trich-rule/chay", json={"ma": ma, "nguyen_van": "tự nhập"}).status_code == 200
+    r = client.post("/trich-rule/chay", json={"ma": ma}).json()
+    assert cap[0][4]["nguyen_van"] == nv  # luôn là văn bản trong yaml, không phải do người dùng gửi
+    assert r["kiem"]["bia"] == [["v1", "02.0115.0005"]] and r["nhap"]["nhanh"][0]["ve"][0]["vi_tri"] is not None
+    monkeypatch.setattr(app_mod, "GIOI_HAN_AI_NGAY", 2)
+    assert client.post("/trich-rule/chay", json={"ma": ma}).status_code == 429

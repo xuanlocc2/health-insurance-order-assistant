@@ -19,6 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src import auth, do_luong, luu_tru
+from src import trich_rule as trich
 from src.luu_tru import TAI_KHOAN_TAM
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,7 +109,7 @@ async def _bat_dang_nhap(request: Request, call_next):
         return await call_next(request)
     tai_khoan = auth.doc_phien(request.cookies.get(auth.COOKIE))
     if tai_khoan is None:
-        if request.url.path == "/":
+        if request.url.path in ("/", "/trich-rule"):
             return RedirectResponse("/dang-nhap", status_code=303)
         return JSONResponse({"detail": "Cần đăng nhập."}, status_code=401)
     request.state.tai_khoan = tai_khoan
@@ -504,6 +505,71 @@ def gia_dinh():
     rows = [[c.strip().replace("**", "") for c in x.split("|")[1:-1]]
             for x in p.read_text(encoding="utf-8").splitlines() if x.startswith("| M-")]
     return [{"ma": r[0], "cau_hoi": r[1], "cach_hieu": r[3], "tra_loi": r[4]} for r in rows if len(r) >= 5]
+
+
+BAO_CAO_TRICH = re.compile(r"^trich-rule-\d{8}-\d{6}$")
+TIMEOUT_TRICH_S = 180  # một lần trích suy luận lâu hơn một câu hỏi A1 (8 s)
+EFFORT_TRICH = "medium"  # cố định, không theo A1_REASONING_EFFORT: docs/14 đo ở mức này
+
+
+def _dieu_kien():
+    return yaml.safe_load((RULES_DIR / "dieu-kien.yaml").read_text(encoding="utf-8"))
+
+
+def _bao_cao_trich():
+    """Báo cáo lưu sẵn của eval/trich_rule.py, mới nhất trước. Tên lấy từ thư mục, không bao giờ từ đầu vào người dùng."""
+    return sorted((p for p in (ROOT / "eval" / "reports").glob("trich-rule-*.json") if BAO_CAO_TRICH.match(p.stem)),
+                  reverse=True)
+
+
+@app.get("/trich-rule")
+def trang_trich_rule():
+    return FileResponse(ROOT / "web" / "trich-rule.html")
+
+
+@app.get("/trich-rule/du-lieu")
+def trich_rule_du_lieu():
+    dk = _dieu_kien()
+    bc = []
+    for p in _bao_cao_trich():
+        m = json.loads(p.read_text(encoding="utf-8")).get("meta") or {}
+        bc.append({"ten": p.stem, **{k: m.get(k) for k in ("ts", "model", "effort", "prompt", "ghi_chu")}})
+    return {"dich_vu": [{"ma": ma, "ten": e["ten"]} for ma, e in dk.items()], "bao_cao": bc,
+            "co_the_chay": state["a1_mode"] == "live" and bool(state["model"]), "prompt": trich.PROMPT_HASH,
+            "model": state["model"], "effort": EFFORT_TRICH}
+
+
+@app.get("/trich-rule/bao-cao/{ten}")
+def trich_rule_bao_cao(ten: str):
+    """Trả mọi lần chạy đã lưu của một báo cáo, dựng lại vị trí trich từ bản nháp."""
+    p = next((p for p in _bao_cao_trich() if p.stem == ten), None)
+    if p is None:
+        raise HTTPException(404, "Không có báo cáo này.")
+    dk = _dieu_kien()
+    ket = json.loads(p.read_text(encoding="utf-8"))["ket"]
+    return {ma: {"ten": r["ten"], "lan": [trich.xem({**dk[ma], "ma": ma}, d) for d in r["nhap"]]}
+            for ma, r in ket.items() if ma in dk}
+
+
+@app.post("/trich-rule/chay")
+def trich_rule_chay(request: Request, body: dict = Body(...)):
+    """Một lượt gọi OpenAI thật cho MỘT trong các dịch vụ có sẵn. Không nhận văn bản tự nhập. Không ghi gì xuống đĩa."""
+    dk = _dieu_kien()
+    ma = body.get("ma")
+    if not isinstance(ma, str) or ma not in dk:
+        _fail("'ma' phải là mã một dịch vụ có điều kiện thanh toán.")
+    if state["a1_mode"] != "live" or not state["model"]:
+        raise HTTPException(503, "Chưa cấu hình gọi OpenAI.")
+    if state["kho"].tang_luot_ai(request.state.tai_khoan, _hom_nay()) > GIOI_HAN_AI_NGAY:
+        raise HTTPException(429, f"Tài khoản đã dùng hết {GIOI_HAN_AI_NGAY} lượt gọi AI hôm nay. Vui lòng thử lại vào ngày mai.")
+    if state.get("trich_client") is None:
+        from openai import OpenAI
+        state["trich_client"] = OpenAI(timeout=TIMEOUT_TRICH_S, max_retries=0)
+    e = {**dk[ma], "ma": ma}
+    raw, loi = trich.goi(state["trich_client"], state["model"], EFFORT_TRICH, TIMEOUT_TRICH_S, e)
+    if loi:
+        raise HTTPException(502, f"AI không trả được bản nháp ({loi}). Thử lại.")
+    return {"prompt": trich.PROMPT_HASH, "model": state["model"], "effort": EFFORT_TRICH, **trich.xem(e, raw)}
 
 
 @app.get("/health")
