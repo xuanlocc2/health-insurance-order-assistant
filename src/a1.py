@@ -6,6 +6,7 @@ Code đảm bảo (verify):
 - số liệu là một token số trọn vẹn, đơn lẻ (không phải "38-39", "100/60", "39 độ 2 ngày"), trong khoảng hợp lệ;
   dạng viết dính "39độ5", "38°5" được đọc là 39.5, 38.5 (không nhận 39, 38).
 Code KHÔNG đảm bảo đoạn trích đúng nghĩa câu hỏi (bệnh người nhà, số của chỉ số khác): đó là việc của prompt + bác sĩ.
+so_mau > 1 (k3): gọi song song n lần, vế "dat" chỉ khi MỌI mẫu "dat" sau verify; một lần gọi hỏng → cả lượt hỏng (_fail).
 khoang_hop_le: {truong: (min, max)} hoặc {truong: {"min":..,"max":..}}; None = không kiểm khoảng.
 """
 import json
@@ -187,6 +188,34 @@ def verify(phieu_kham: str, raw: dict, khoang_hop_le=None, cau_hoi=None) -> dict
     return {"ve": list(ve.values()), "so_lieu": so_lieu, "loi": loi}
 
 
+def _chua(k, lien_quan=()):
+    return {"khoa": k, "ket_qua": "chua_thay", "trich_dan": None, "trich_them": [], "trich_lien_quan": list(lien_quan)}
+
+
+def gop_mau(vs: list, khoa: list, toi_thieu: int) -> dict:
+    """Pure. vs = kết quả verify của nhiều mẫu cùng một yêu cầu. Vế dat chỉ khi ≥ toi_thieu mẫu dat;
+    trích dẫn = hợp các đoạn ĐÃ verify của các mẫu dat (không thêm đoạn mới). Số liệu: đủ toi_thieu mẫu báo
+    trường đó và mọi giá trị bằng nhau, nếu không để trống. loi: lỗi verify đầu tiên (chỉ để ghi log)."""
+    ves = [{x["khoa"]: x for x in v["ve"]} for v in vs]
+    ve = []
+    for k in khoa:
+        xs = [v.get(k) or _chua(k) for v in ves]
+        lq = list(dict.fromkeys(t for x in xs for t in x["trich_lien_quan"]))
+        dat = [x for x in xs if x["ket_qua"] == "dat"]
+        if len(dat) < toi_thieu:
+            ve.append(_chua(k, lq))
+            continue
+        q = list(dict.fromkeys(t for x in dat for t in [x["trich_dan"], *x["trich_them"]] if t))
+        ve.append({"khoa": k, "ket_qua": "dat", "trich_dan": q[0] if q else None, "trich_them": q[1:],
+                   "trich_lien_quan": lq})
+    so = {}
+    for v in vs:
+        for x in v["so_lieu"]:
+            so.setdefault(x["truong"], []).append(x)
+    so_lieu = [x[0] for x in so.values() if len(x) >= toi_thieu and len({y["gia_tri"] for y in x}) == 1]
+    return {"ve": ve, "so_lieu": so_lieu, "loi": next((v["loi"] for v in vs if v["loi"]), None)}
+
+
 def _fail(req, loi: str) -> dict:
     cau = _list(req.get("cau_hoi")) if isinstance(req, dict) else []
     return {"ve": [{"khoa": c["khoa"], "ket_qua": "chua_thay", "trich_dan": None, "trich_them": [], "trich_lien_quan": []}
@@ -250,8 +279,10 @@ def _goi(client, timeout_s, kw):
         return None, f"a1_loi_{type(e).__name__}"
 
 
-def make_live(model: str, timeout_s: float, khoang_hop_le=None, reasoning_effort=None):
-    """timeout_s là hạn TỔNG mỗi lần gọi (timeout của client OpenAI tính theo từng pha, có thể dồn ~2×)."""
+def make_live(model: str, timeout_s: float, khoang_hop_le=None, reasoning_effort=None, so_mau=1):
+    """timeout_s là hạn TỔNG mỗi lần gọi (timeout của client OpenAI tính theo từng pha, có thể dồn ~2×).
+    so_mau: số lần gọi song song cho mỗi lượt; > 1 thì gộp đồng thuận (gop_mau, mọi mẫu phải dat)."""
+    so_mau = max(1, int(so_mau))
     client = []  # tạo một lần, lười: thiếu khóa API cũng không raise khi khởi động
     extra = {} if reasoning_effort is None else {"reasoning_effort": reasoning_effort}
 
@@ -261,16 +292,24 @@ def make_live(model: str, timeout_s: float, khoang_hop_le=None, reasoning_effort
             req = {**req, "phieu_kham": an_danh(req.get("phieu_kham"))}
             if not client:
                 client.append(OpenAI(timeout=timeout_s, max_retries=0))
-            raw, loi = _goi(client[0], timeout_s, dict(
+            kw = dict(
                 model=model, store=False,
                 messages=[{"role": "system", "content": SYSTEM_PROMPT},
                           {"role": "user", "content": _user_msg(req)}],
                 response_format={"type": "json_schema", "json_schema": {
                     "name": "a1_ket_qua", "strict": True, "schema": _schema(req)}},
-                **extra))
-            if loi:
+                **extra)
+            if so_mau == 1:
+                outs = [_goi(client[0], timeout_s, kw)]
+            else:  # mỗi _goi tự giới hạn timeout_s nên cả lượt ≈ lượt chậm nhất
+                with ThreadPoolExecutor(so_mau) as ex:
+                    outs = list(ex.map(lambda _: _goi(client[0], timeout_s, kw), range(so_mau)))
+            loi = next((e for _, e in outs if e), None)
+            if loi:  # thiếu một mẫu thì không đủ đồng thuận: cả lượt về chua_thay, app không nhớ, lần bấm sau gọi lại
                 return _fail(req, loi)
-            return verify(req["phieu_kham"], raw, khoang_hop_le, [c["khoa"] for c in req["cau_hoi"]])
+            khoa = [c["khoa"] for c in req["cau_hoi"]]
+            vs = [verify(req["phieu_kham"], raw, khoang_hop_le, khoa) for raw, _ in outs]
+            return vs[0] if so_mau == 1 else gop_mau(vs, khoa, so_mau)
         except Exception as e:
             return _fail(req, f"a1_loi_{type(e).__name__}")
     return a1

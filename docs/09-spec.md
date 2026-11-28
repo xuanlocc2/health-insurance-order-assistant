@@ -13,7 +13,7 @@ Schema này **thay thế** schema trong [data/rules/README.md](../data/rules/REA
 **Quyết định 13/11/2026 (bản 3):**
 - AI gọi **OpenAI API** (Structured Outputs, `response_format: json_schema, strict: true`). Model đặt trong `.env` (`OPENAI_MODEL`), không ghi cứng.
 - Chạy trên laptop, một tiến trình, không đăng nhập, không database, không Docker.
-- Bác sĩ chọn **xong mọi chỉ định** rồi mới gọi `POST /check` một lần. A1 được gọi **một lần cho cả lượt khám** (gom mọi vế `ai_doc` và trường số còn trống của mọi dòng). Toàn bộ `/check` phải xong trong < 10 giây: A1 hết giờ sau `A1_TIMEOUT_S` (mặc định 8) → mọi vế AI `chua_thay`.
+- Bác sĩ chọn **xong mọi chỉ định** rồi mới gọi `POST /check` một lần. A1 được gọi **một lần cho cả lượt khám** (gom mọi vế `ai_doc` và trường số còn trống của mọi dòng); yêu cầu đó được gửi song song `A1_SO_MAU` lần (mặc định 3) và gộp đồng thuận, xem mục 7. Toàn bộ `/check` phải xong trong < 10 giây: A1 hết giờ sau `A1_TIMEOUT_S` (mặc định 8) → mọi vế AI `chua_thay`.
 - Log chỉ dùng JSONL. Số liệu khảo sát lấy bằng script đọc JSONL khi cần.
 - Sau này có thể nạp dữ liệu mẫu đã ẩn danh của viện: đầu vào giữ đúng mục 4, thêm adapter riêng, engine không đổi. Trước khi gửi dữ liệu viện lên OpenAI phải hỏi IT/pháp chế (chính sách lưu dữ liệu của API).
 
@@ -193,10 +193,11 @@ Không được chi trả > Cần xem lại > Đủ căn cứ · bác sĩ xác n
 - Lỗi mạng, hết giờ (`A1_TIMEOUT_S`), model từ chối (`message.refusal`), hoặc `finish_reason` là `length` / `content_filter` → mọi vế AI `chua_thay`, ghi `loi`. Không chặn bác sĩ.
 - Đoạn trích phải trọn chữ/trọn số (không cắt giữa hai chữ cái, hai chữ số hay phần thập phân). Trích `dat` mà mệnh đề chứa nó có từ phủ định nằm ngoài đoạn trích (không, chưa, hết, âm tính, (-)…) → `chua_thay`, `loi: trich_dan_cat_phu_dinh`.
 - Trích `dat` mà chính đoạn trích có cụm phủ nhận dấu hiệu (chưa/không/ko + rõ, thấy, có, phát hiện, ghi nhận; vd "Chưa rõ ổ nhiễm trùng.") → `chua_thay`, `loi: trich_dan_phu_nhan`. Phủ định khác trong đoạn trích vẫn hợp lệ ("phổi chưa hết ran", "chưa loại trừ…", "Hết sốt 48 giờ"). Thêm 20/11 sau eval live (ca CRP-07), Giang chọn cách này.
+- **Đồng thuận nhiều mẫu (k3, thêm 27/11):** cùng một yêu cầu gửi song song `A1_SO_MAU` lần (mặc định 3; `1` = một lần như trước). Mỗi mẫu qua `verify` riêng. Vế `dat` chỉ khi **mọi** mẫu `dat`; trích dẫn là hợp các đoạn đã kiểm của các mẫu. Số liệu chỉ giữ khi mọi mẫu báo cùng một giá trị. Một lần gọi hỏng → cả lượt như lỗi gọi (mọi vế `chua_thay`, ghi `loi a1_*`, không nhớ). Mục đích: chặn lỗi do model dao động (eval 20/11: CRP-07, A1-01 chỉ sai 1/3 lần). Không chặn được lỗi hiểu sai có hệ thống (KHO-40 sai 3/3). Hàm gộp: `gop_mau` trong `src/a1.py`.
 - Mã `loi`: `a1_tat`, `a1_tu_choi`, `a1_bi_cat_do_dai`, `a1_bi_chan_noi_dung`, `a1_json_loi`, `a1_loi_<Exception>`, `trich_dan_khong_khop`, `trich_dan_cat_phu_dinh`, `trich_dan_phu_nhan`.
 - Hiển thị: mở rộng đoạn trích ra trọn câu chứa nó, để bác sĩ thấy ngữ cảnh ("Mẹ đang viêm họng").
 
-**Model:** `.env` (`OPENAI_API_KEY`, `OPENAI_MODEL`, `A1_TIMEOUT_S`). Chỉ dữ liệu giả hoặc đã ẩn danh. Kết quả chỉ cố định ở chế độ stub.
+**Model:** `.env` (`OPENAI_API_KEY`, `OPENAI_MODEL`, `A1_TIMEOUT_S`, `A1_SO_MAU`). Chỉ dữ liệu giả hoặc đã ẩn danh. Câu trả lời được nhớ theo phiếu + câu hỏi + nhãn cấu hình A1 (model, effort, số mẫu, prompt), nên đổi cấu hình thì không dùng lại câu trả lời cũ. Kết quả chỉ cố định ở chế độ stub.
 
 **Chế độ:** `A1_MODE=stub` (mặc định khi test) sinh kết quả A1 từ `ky_vong` của ca (vế AI + khối `a1_gia_lap.so_lieu` nếu ca cần trích số) → test engine chạy được từ tuần 3, không phụ thuộc LLM. `A1_MODE=live` chỉ dùng để đo chỉ số PRD mục 8.
 

@@ -243,6 +243,24 @@ def test_a1_nho_chi_goi_khi_bam_va_khong_goi_lai(client):
     assert isinstance(client.post("/check", json=LUOT).json()["kiem_tra_id"], str)
 
 
+def test_a1_nho_doi_cau_hinh_thi_goi_lai(client, monkeypatch):
+    """Đổi model/effort/số mẫu/prompt (nhãn a1_cau_hinh) thì không dùng lại câu trả lời đã nhớ."""
+    goi = []
+
+    def a1(req):
+        goi.append(1)
+        return {"ve": [{"khoa": "1:V1", "ket_qua": "dat", "trich_dan": "Ho", "trich_lien_quan": []}], "so_lieu": [], "loi": None}
+
+    req = {"phieu_kham": "Ho cấu hình", "cau_hoi": [{"khoa": "1:V1", "mo_ta": "m", "cau_hoi": "c"}], "so_lieu": []}
+    monkeypatch.setitem(app_mod.state, "a1_cau_hinh", "x")
+    app_mod._a1_nho(a1, True)(req)
+    app_mod._a1_nho(a1, True)(req)
+    assert len(goi) == 1
+    monkeypatch.setitem(app_mod.state, "a1_cau_hinh", "y")
+    app_mod._a1_nho(a1, True)(req)
+    assert len(goi) == 2
+
+
 def test_ca_tu_tao_luu_sua_xoa(client):
     ca = {"ten": "Viêm phổi 3 tuổi", "benh_nhan": {"tuoi_thang": 36}, "sinh_hieu": {"nhiet_do": 39}, "icd": [],
           "chi_dinh": [], "phieu_kham": ""}

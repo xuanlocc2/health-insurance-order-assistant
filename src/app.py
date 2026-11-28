@@ -1,5 +1,6 @@
 """API demo BHYT (spec mục 11b). Chạy: uvicorn src.app:app --host 127.0.0.1 --port 8000"""
 import functools
+import hashlib
 import importlib
 import json
 import math
@@ -57,6 +58,14 @@ def load_env(path=ROOT / ".env"):
                 os.environ.setdefault(k.strip(), v)
 
 
+def so_mau_a1():
+    """A1_SO_MAU: số lần gọi A1 song song mỗi lượt, gộp đồng thuận (k3). Mặc định 3; 1 = một lần như trước 27/11."""
+    try:
+        return max(1, int(os.environ.get("A1_SO_MAU") or 3))
+    except ValueError:
+        return 3
+
+
 @asynccontextmanager
 async def lifespan(_app):
     load_env()
@@ -69,18 +78,22 @@ async def lifespan(_app):
     mode = (os.environ.get("A1_MODE") or ("live" if key else "off")).strip().lower()
     if mode not in ("live", "stub", "off") or (mode == "live" and not (key and model)):
         mode = "off"  # thiếu khóa/model hoặc giá trị lạ: không gọi được → mọi vế AI chưa thấy
-    state.update(a1_mode=mode, model=model, reasoning_effort=effort, a1=None, lq=None)
+    so_mau = so_mau_a1()
+    a1_mod = importlib.import_module("src.a1")
+    # nhãn cấu hình A1 nằm trong khóa nhớ: đổi model/effort/số mẫu/prompt thì không dùng lại câu trả lời cũ
+    tag = hashlib.sha256(f"{model}|{effort}|{so_mau}|{a1_mod.SYSTEM_PROMPT}".encode("utf-8")).hexdigest()[:12]
+    state.update(a1_mode=mode, model=model, reasoning_effort=effort, so_mau=so_mau, a1_cau_hinh=tag, a1=None, lq=None)
     if mode == "live":
         khoang = (rules.tham_so or {}).get("khoang_hop_le")
         if isinstance(khoang, dict) and "gia_tri" in khoang:
             khoang = khoang["gia_tri"]
-        state["a1"] = importlib.import_module("src.a1").make_live(
-            model, float(os.environ.get("A1_TIMEOUT_S") or 8), khoang,
+        state["a1"] = a1_mod.make_live(
+            model, float(os.environ.get("A1_TIMEOUT_S") or 8), khoang, so_mau=so_mau,
             **({"reasoning_effort": effort} if effort else {}))  # chỉ truyền khi có đặt: make_live cũ không nhận tham số này
         if (os.environ.get("LQ_MODE") or "off").strip().lower() == "live":  # A3 tắt mặc định (docs/02)
             state["lq"] = importlib.import_module("src.a1").make_lien_quan(
                 model, float(os.environ.get("A1_TIMEOUT_S") or 8), effort)
-    print(f"[bhyt] a1_mode={mode} model={model} reasoning_effort={effort} rules={rules.phien_ban_rule[:10]} "
+    print(f"[bhyt] a1_mode={mode} model={model} reasoning_effort={effort} so_mau={so_mau} rules={rules.phien_ban_rule[:10]} "
           f"kho={type(state['kho']).__name__}")
     yield
 
@@ -275,8 +288,9 @@ def _a1_nho(a1, doc_ai):
     def f(req):
         pk = " ".join((req.get("phieu_kham") or "").split())
         cau, so = req.get("cau_hoi") or [], req.get("so_lieu") or []
-        kv = lambda q: (pk, "ve", q.get("mo_ta"), q.get("cau_hoi"))
-        ks = lambda s: (pk, "so", s["truong"])
+        ch = state.get("a1_cau_hinh", "")
+        kv = lambda q: (pk, "ve", q.get("mo_ta"), q.get("cau_hoi"), ch)
+        ks = lambda s: (pk, "so", s["truong"], ch)
         nho = state["kho"].doc_nho([kv(q) for q in cau] + [ks(s) for s in so])
         loi = None
         if any(kv(q) not in nho for q in cau) or any(ks(s) not in nho for s in so):

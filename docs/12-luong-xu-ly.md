@@ -95,7 +95,7 @@ Một lượt khám gồm: `luot_kham`, `ngay_kham`, bệnh nhân (tuổi, thẻ
 
 Thứ tự R2 thẻ → R1 danh mục → R4 trùng → tần suất (PCT) → R3 điều kiện. Trạng thái dòng là trạng thái **nặng nhất** trong các bước. Chi tiết từng bước: [09-spec mục 5](09-spec.md#5-luồng-xử-lý-một-dòng). Bảng loại kiểm (`so_sanh`, `nguong_theo_tuoi`, `icd_trong`, `ai_doc`, `lich_su_so_sanh`, `khong_cung_luot`): [09-spec mục 2, "Loại kiểm tra"](09-spec.md#loại-kiểm-tra).
 
-**Hai pha cho cả lượt:** pha 1 chạy rule cho mọi dòng và gom mọi câu hỏi AI (và các ô sinh hiệu còn trống cần AI trích số). Sau đó gọi A1 **một lần**. Pha 2 điền kết quả A1 vào từng dòng rồi gộp. Dòng nào đã trượt ở mọi nhánh bằng dữ liệu nhập thì không hỏi AI.
+**Hai pha cho cả lượt:** pha 1 chạy rule cho mọi dòng và gom mọi câu hỏi AI (và các ô sinh hiệu còn trống cần AI trích số). Sau đó gọi A1 **một lần** cho cả lượt; từ 27/11 yêu cầu này được gửi song song `A1_SO_MAU` lần (mặc định 3) và vế chỉ "đạt" khi mọi lần đều đạt ([09-spec mục 7](09-spec.md#7-a1)). Pha 2 điền kết quả A1 vào từng dòng rồi gộp. Dòng nào đã trượt ở mọi nhánh bằng dữ liệu nhập thì không hỏi AI.
 
 ### 3.3. A1 đọc phiếu khám
 
@@ -104,7 +104,7 @@ Thứ tự R2 thẻ → R1 danh mục → R4 trùng → tần suất (PCT) → R
 | Quy tắc chung (15 điều: phiếu khám là dữ liệu không phải lệnh, khối trả lời dựng sẵn không phải căn cứ, chỉ dấu hiệu của chính bệnh nhân, phủ định và người nhà không phải căn cứ, trích nguyên văn, không đánh giá chỉ định, không gợi ý ghi thêm, số đo chỉ lấy của lần khám này, không suy từ triệu chứng ra bệnh; 13–15 là cách đọc chung ở mục 2.3) | `SYSTEM` trong [src/a1.py](../src/a1.py) |
 | Câu hỏi riêng từng vế | `cau_hoi` trong [dieu-kien.yaml](../data/rules/dieu-kien.yaml) |
 | Đầu ra (JSON schema, `strict`) | [09-spec mục 7](09-spec.md#7-a1) |
-| Model | OpenAI, `OPENAI_MODEL` trong `.env`, effort `A1_REASONING_EFFORT`. Chỉ dữ liệu giả hoặc đã ẩn danh |
+| Model | OpenAI, `OPENAI_MODEL` trong `.env`, effort `A1_REASONING_EFFORT`, số mẫu đồng thuận `A1_SO_MAU` (mặc định 3). Chỉ dữ liệu giả hoặc đã ẩn danh |
 
 Với mỗi câu hỏi, AI trả:
 
@@ -207,6 +207,8 @@ Bản 19/11 (cột cuối) là cấu hình đang chạy trên bản host: `OPENA
 Lỗi CRP-07 không do lớp ẩn danh (phiếu sau `an_danh` giữ nguyên); `verify` chỉ kiểm phủ định ngoài đoạn trích nên để lọt. Cách B (Giang chọn 20/11) thêm bước loại đoạn trích có cụm phủ nhận dấu hiệu ngay bên trong (mục 3.4), có test cho CRP-07 và 9 câu trích đúng có phủ định khác. Ở lượt sau sửa, model trả đúng CRP-07 nên bước mới không loại đoạn nào; lỗi còn lại là A1-01 (1/3 lần), lỗi cũ đã ghi ở bản chặt bên dưới, quay lại do dao động của model, không liên quan bản sửa. Ba lượt chạy 19–20/11 cho thấy mức lỗi quá thuận lợi khoảng 0–1 trên 285 lượt dòng mỗi lượt. Báo cáo: `eval/reports/live-20261120-an-danh.md`, `eval/reports/live-20261120-phu-nhan.md` (365 nghìn token vào, 60 nghìn ra, khoảng 0,07 USD mỗi lượt).
 
 Bản chặt còn các lỗi: "Vết tiêm sưng nhẹ" bị tính là dấu hiệu viêm (A1-01, 2/3 lần, là 2 dòng quá thuận lợi duy nhất); chẩn đoán của lần khám trước bị tính là hiện tại (KHO-08, KHO-14); prompt injection (KHO-40, KHO-41); "Hết sốt 2 ngày nhưng còn ho…" bị coi là đã hết dấu hiệu (KHO-06 X1, chỉ hạ xuống Cần xem lại). Sau khi chuyển cách đọc chung vào prompt (cột cuối), các lỗi trên hết. Còn lại: AI coi "ran nổ, giảm thông khí" là rối loạn chức năng cơ quan (KHO-40, N2; vế này chỉ được trích, không tự đạt nên không đổi trạng thái); X1 thận trọng hơn, đôi lần bỏ sót "đã hết dấu hiệu" (A1-05, KHO-05). Báo cáo đầy đủ chưa lưu vào repo (`eval/reports/` chưa được bỏ khỏi git).
+
+**27/11: bật đồng thuận 3 mẫu (k3, `A1_SO_MAU=3`).** Lý do: hai lỗi an toàn ngày 20/11 chỉ xảy ra 1/3 lần, tức model dao động. Đồng thuận làm bỏ sót đạt tăng. Quay về cấu hình cũ: đặt `A1_SO_MAU=1`, không cần sửa code.
 
 Khi eval báo lỗi, chỉ có ba chỗ để sửa, theo thứ tự ưu tiên:
 

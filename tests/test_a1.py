@@ -376,3 +376,61 @@ def test_live_trich_dan_lam_sang_van_khop_khi_phieu_co_dinh_danh(monkeypatch):
     fake(monkeypatch, choice(json.dumps(raw)))
     r = make_live("m", 5)({**REQ, "phieu_kham": PII + NOTE})
     assert r["ve"][0]["ket_qua"] == "dat" and r["ve"][0]["trich_dan"] in NOTE and r["so_lieu"][0]["gia_tri"] == 58
+
+
+# ---- k3: so_mau > 1, đồng thuận (27/11) ----
+
+def fake_seq(monkeypatch, outs):
+    """Mỗi lần gọi lấy một phần tử: dict JSON → trả lời; Exception → raise."""
+    import threading
+    it, lock, calls = iter(outs), threading.Lock(), []
+    class C:
+        def __init__(self, **kw):
+            self.chat = NS(completions=NS(create=self.create))
+        def create(self, **kw):
+            with lock:
+                calls.append(kw)
+                o = next(it)
+            if isinstance(o, Exception):
+                raise o
+            return NS(choices=[choice(json.dumps(o))])
+    monkeypatch.setattr(a1, "OpenAI", C)
+    return calls
+
+
+def raw3(q=Q, kq="dat", so=58):
+    return {"ve": [{"khoa": "1:V3", "ket_qua": kq, "trich_dan": q if kq == "dat" else None,
+                    "trich_them": [], "trich_lien_quan": []}],
+            "so_lieu": [{"truong": "nhip_tho", "gia_tri": so, "trich_dan": f"{so} l/p"}] if so else []}
+
+
+def test_k3_moi_mau_dat(monkeypatch):
+    calls = fake_seq(monkeypatch, [raw3(), raw3(), raw3()])
+    r = make_live("m", 5, so_mau=3)(REQ)
+    assert len(calls) == 3 and r["loi"] is None
+    assert r["ve"][0]["ket_qua"] == "dat" and r["ve"][0]["trich_dan"] == Q and r["so_lieu"][0]["gia_tri"] == 58
+
+
+def test_k3_mot_mau_chua_thay_thi_chua_thay(monkeypatch):
+    fake_seq(monkeypatch, [raw3(), raw3(kq="chua_thay"), raw3()])
+    assert make_live("m", 5, so_mau=3)(REQ)["ve"][0]["ket_qua"] == "chua_thay"
+
+
+def test_k3_mot_mau_trich_sai_bi_verify_loai(monkeypatch):
+    fake_seq(monkeypatch, [raw3(), raw3(q="Amidan 2 bên sưng ta"), raw3()])
+    r = make_live("m", 5, so_mau=3)(REQ)
+    assert r["ve"][0]["ket_qua"] == "chua_thay" and r["loi"] == "trich_dan_khong_khop"
+
+
+def test_k3_mot_lan_goi_hong_thi_ca_luot_hong(monkeypatch):
+    fake_seq(monkeypatch, [raw3(), openai.APITimeoutError(request=httpx.Request("POST", "http://x")), raw3()])
+    r = make_live("m", 5, so_mau=3)(REQ)
+    assert r["loi"] == "a1_loi_APITimeoutError" and r["so_lieu"] == []
+    assert [v["ket_qua"] for v in r["ve"]] == ["chua_thay"]
+
+
+def test_k3_so_lieu_lech_thi_bo_trong(monkeypatch):
+    note = NOTE + " Lần đo lại 60 l/p."
+    fake_seq(monkeypatch, [raw3(), raw3(so=60), raw3()])
+    r = make_live("m", 5, so_mau=3)({**REQ, "phieu_kham": note})
+    assert r["ve"][0]["ket_qua"] == "dat" and r["so_lieu"] == []
