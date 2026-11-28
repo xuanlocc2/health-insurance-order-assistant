@@ -43,7 +43,7 @@ Mỗi dịch vụ được tra theo bốn bước:
 
 Dòng `ma: null` (chưa có mã) chỉ tra bước 1 và 2, nên `da_tra` chỉ có `PL01, QD3500`.
 
-### 2.2. Bảng 55 dòng
+### 2.2. Bảng 56 dòng
 
 Bảng này sinh từ `danh-muc.yaml`. Cột "DM1/2/3" ghi kết quả bước 3 và 4.
 
@@ -104,6 +104,7 @@ Bảng này sinh từ `danh-muc.yaml`. Cột "DM1/2/3" ghi kết quả bước 3
 | 48 | 18.0052.0004 | Siêu âm doppler tim, van tim | 18.52, STT 15036, tr. 455 | 5 | DM2 mục 109 (TT 39 PL STT 48) | `dieu_kien` |
 | 49 | 02.0085.1778 | Điện tim thường | 2.85, STT 487, tr. 21 | 459 | DM2 mục 104 nhắc tới (TT 39 PL STT 47) | `dieu_kien` |
 | 50 | 02.0024.1791 | Đo chức năng hô hấp | 2.24, STT 426, tr. 19 | 460 | Không có (có mục tên gần, xem 2.3) | `co` |
+| — | 23.0083.1523 | Định lượng HbA1c [Máu] | 23.83, STT 17289, tr. 540 | 434 | DM2 mục 84 (TT 39 PL STT 38). Thêm 28/11/2026, ngoài danh sách 50 (mục 5) | `dieu_kien` |
 
 ### 2.3. Các mục có tên gần nhưng không phải
 
@@ -232,6 +233,14 @@ Ba điểm cần bác sĩ và nhóm biết:
 ### Điện tim thường: `02.0085.1778`
 
 Xem mục 2.4b.
+
+### Định lượng HbA1c: `23.0083.1523` (thêm 28/11/2026)
+
+- Nguồn: phụ lục TT 39, Danh mục 2, STT 38 (STT theo TT 35: 84), trang 20. Tên trong văn bản: "Định lượng HbA1c [Máu] để xác định phác đồ điều trị hoặc để đánh giá kết quả điều trị bệnh đái tháo đường". `nguyen_van` khớp lớp chữ của PDF; ảnh dòng: `web/can-cu/23.0083.1523-1.png`. Đối chiếu VBHN 17 trang 47 (bản scan).
+- Không nằm trong danh sách 50. Thêm để có một dịch vụ có tần suất **theo ngày** (loại vế `khoang_cach_ngay`, 09-spec mục 2); PCT là tần suất theo giờ.
+- Nhánh a/b: vế H1 (`icd_trong` E10–E14, O24): **tự dựng, M-21**. Vế H2 (`khoang_cach_ngay` 87/93 ngày): con số 90 ± 3 có trong văn bản, cách chia < 87 / 87–92 / ≥ 93 là **tự dựng, M-22**.
+- Nhánh c (đái tháo đường thai kỳ có insulin, 30 ngày): H3 (`icd_trong` O24.4, M-21), H4 "có điều trị bằng insulin" chưa mã hóa, H5 30 ngày lấy nguyên văn "mỗi 30 ngày 01 lần".
+- Không có lần HbA1c trước trong `lich_su` → coi như chưa làm (docs/10 GD-19). Ca thử: `data/test-cases/hba1c.yaml`.
 
 ### `tham-so.yaml`
 

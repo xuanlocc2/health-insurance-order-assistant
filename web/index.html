@@ -147,6 +147,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px}
 .why h5{margin:10px 0 4px;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
 blockquote{margin:0 0 6px;padding:6px 10px;border-left:3px solid var(--blue);background:#f7f9fc}
 blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:2px}
+.anh{margin-top:6px}.anh img{display:block;max-width:100%;border:1px solid #d5dbe5;background:#fff}.anh small{color:var(--muted);font-size:11px}
 table{width:100%;border-collapse:collapse}
 th{background:var(--soft);text-align:left;padding:5px 8px;font-size:var(--fs-sm);border-bottom:1px solid var(--line)}
 td{padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top;font-size:var(--fs-sm)}
@@ -293,7 +294,7 @@ const NGUON = {nhap:"Dữ liệu nhập", a1:"AI đọc phiếu"};
 const bangChung = v => v.trich_dan ? [v.trich_dan,...(v.trich_them||[])].map(t=>`“${esc(t)}”`).join("<br>")
   : (v.trich_lien_quan||[]).length ? `${ai(v.bang_chung)}<div class="muted">Có nhắc nhưng chưa đủ: ${v.trich_lien_quan.map(t=>`“${esc(t)}”`).join(", ")}</div>`
   : ai(v.bang_chung);
-const ai = s => esc(s).replace(/A1/g,"AI");          // chữ nội bộ "A1" trong câu của engine → "AI" cho bác sĩ
+const ai = s => esc(s).replace(/\bA1\b/g,"AI");      // chữ nội bộ "A1" đứng riêng trong câu của engine → "AI" cho bác sĩ; không đụng "HbA1c"
 // Giả định: engine nối hậu tố "(cách hiểu tạm M-xx, chưa được bác sĩ duyệt)" vào lý do (log giữ nguyên).
 // Màn hình bỏ hậu tố, thay bằng dấu * bấm được → bảng "Giả định" (nguồn: docs/06 qua /gia-dinh).
 const GD_RE=/\s*\(cách hiểu tạm([^)]*), chưa được bác sĩ duyệt\)/g;
@@ -392,6 +393,8 @@ const fmtNgay=(iso,tru=0)=>{ const d=new Date((iso||"2026-11-12")+"T00:00:00"); 
 function canCu(x){ if(typeof x==="string") return {t:x,v:""};
   return {t:x.nguyen_van||x.trich||(x.ma?"Có mã giá dịch vụ "+x.ma:""),
     v:[x.van_ban,x.phu_luc,x.stt!=null?"STT "+x.stt:"",x.ma_ky_thuat?"mã kỹ thuật "+x.ma_ky_thuat:"",x.trang!=null?"tr. "+x.trang:""].filter(Boolean).join(", ")}; }
+// ảnh cắt đúng dòng trong PDF gốc (data/van-ban/cat_anh_can_cu.py); bấm để xem cỡ thật
+const anhCc=x=>(x&&x.anh||[]).length?`<div class="anh">${x.anh.map(a=>`<a href="/can-cu/${encodeURIComponent(a)}" target="_blank" rel="noopener"><img src="/can-cu/${encodeURIComponent(a)}" alt="Dòng quy định trong văn bản gốc" loading="lazy"></a>`).join("")}<small>Ảnh chụp dòng này trong văn bản gốc. Bấm để xem cỡ thật.</small></div>`:"";
 
 function theTT(c){ const the=c.benh_nhan.the; if(!the||!the.han_den) return '<span class="badge s-rv">Chưa có thông tin thẻ</span>';
   const conHan=the.han_den>=(c.ngay_kham||""); return `<span class="badge ${conHan?"s-ok":"s-no"}">${conHan?"Còn hạn":"Hết hạn"} đến ${esc(fmtNgay(the.han_den))}</span>`; }
@@ -420,6 +423,8 @@ function pidHtml(c){
 
 // Trang Phiếu khám ngoại trú: chỉ gồm các ô quy tắc BHYT và AI cần, cùng vài ô cơ bản
 const PCT_MA="23.0130.1549";
+// [mã, tên ngắn, đơn vị]: dịch vụ có điều kiện dựa vào kết quả/lần làm trước (PCT: theo giờ, HbA1c: theo ngày)
+const XN_THEM=[[PCT_MA,"Procalcitonin","ng/mL"],["23.0083.1523","HbA1c","%"]];
 function oSo(k,lab,v,u){ const id="pf-"+k, sai=oLoi.has(id);
   return `<div class="pf"><label for="${id}">${lab}${u?` <small>(${u})</small>`:""}</label><input type="text" inputmode="decimal" autocomplete="off" id="${id}" data-pf="${k}" class="${sai?"sai":""}" aria-invalid="${sai}" value="${esc(sai?oLoi.get(id):v??"")}"></div>`; }
 const oNgay=(k,lab,v)=>`<div class="pf"><label for="pf-${k}">${lab}</label><input type="date" id="pf-${k}" data-pf="${k}" value="${esc(v||"")}"></div>`;
@@ -449,7 +454,7 @@ function trangPK(c){ const bn=c.benh_nhan, the=bn.the, sh=c.sinh_hieu;
     <div class="bar1">3. Hỏi bệnh và khám</div>
     ${oChu("ly_do")}${oChu("benh_su")}${oChu("tien_su")}${oChu("kham")}
     <div class="pf pfw"><span class="pfl">Kết quả xét nghiệm trước đó</span><div class="xnt">${xn?`<table><thead><tr><th>Dịch vụ</th><th>Cách đây (ngày)</th><th>Kết quả</th><th>Ngưỡng trên</th><th></th></tr></thead><tbody>${xn}</tbody></table>`:'<span class="muted">Chưa có kết quả.</span>'}
-      <div><button class="lk" data-xnthem>+ Thêm kết quả Procalcitonin</button></div></div></div>
+      <div>${XN_THEM.map(([ma,t])=>`<button class="lk" data-xnthem="${ma}">+ Thêm kết quả ${t}</button>`).join(" · ")}</div></div></div>
     ${oChu("chan_doan")}
     <div class="pf pfw"><label for="icdin">Chẩn đoán ICD-10</label><div>${chipIcd()}<input type="text" id="icdin" autocomplete="off" placeholder="Nhập mã hoặc tên chẩn đoán (vd J18.9, viêm phổi)"></div></div>
     <div class="bar1" style="margin-top:10px">4. Điều trị</div>
@@ -494,7 +499,7 @@ function frame(i){
         Object.entries(LYDO).map(([v,l])=>`<option value="${v}" ${d.ly&&d.ly.loai===v?"selected":""}>${l}</option>`).join("")}</select></div></div>
       <div class="row"><label for="note-${i}">Ghi chú</label><div><input type="text" id="note-${i}" data-note="${i}" placeholder="Nhập (vd vì sao không đồng ý kết quả kiểm tra)" value="${esc((d.ly&&d.ly.ghi_chu)||"")}" style="width:100%"></div></div>
       <details class="why" data-ct="${i}" ${d.ct?"open":""}><summary>Vì sao? Căn cứ quy định và kiểm tra từng điều kiện</summary>
-        <h5>Căn cứ (nguyên văn quy định)</h5>${(r.can_cu||[]).length?r.can_cu.map(x=>{const y=canCu(x);return `<blockquote>${y.t?"“"+esc(y.t)+"”":""}<cite>${esc(y.v)}</cite></blockquote>`}).join(""):'<div class="muted">Không có điều kiện riêng cho dịch vụ này.</div>'}
+        <h5>Căn cứ (nguyên văn quy định)</h5>${(r.can_cu||[]).length?r.can_cu.map(x=>{const y=canCu(x);return `<blockquote>${y.t?"“"+esc(y.t)+"”":""}<cite>${esc(y.v)}</cite>${anhCc(x)}</blockquote>`}).join(""):'<div class="muted">Không có điều kiện riêng cho dịch vụ này.</div>'}
         ${cl.length?`<h5>Kiểm tra từng điều kiện</h5><table><thead><tr><th>Điều kiện</th><th>Kết quả</th><th>Ai kiểm tra</th><th>Bằng chứng</th></tr></thead><tbody>${
           cl.map(v=>`<tr><td>${esc(v.mo_ta)}${sao((v.diem_mo_ho||[]).length?v.diem_mo_ho:null)}</td>
            <td class="r-${esc(v.ket_qua==="chua_du_du_lieu"?"chua_du":v.ket_qua)}">${KQ[v.ket_qua]||esc(v.ket_qua)}</td><td>${NGUON[v.nguon_ket_qua]?`<span class="src">${NGUON[v.nguon_ket_qua]}</span>`:"—"}</td><td>${bangChung(v)}</td></tr>`).join("")}</tbody></table>`:""}
@@ -752,7 +757,8 @@ document.addEventListener("click",e=>{
   if(on("data-cls")){ di("cd"); return }
   if(on("data-sx")){ const inp=$("cdin"); if(!$("sugg").hidden&&sg.id==="cdin"){ hideSugg(); return } // bấm lần nữa để đóng
     inp.focus({preventScroll:true}); showSugg(inp,!rank(dm,inp.value,"ten").length); return }
-  if(on("data-xnthem")){ cur().lich_su.push({ma:PCT_MA,ten:(dm.find(e=>e.ma===PCT_MA)||{}).ten||"Định lượng Procalcitonin",ngay_cach:null,ket_qua:null,tham_chieu_tren:null,don_vi:"ng/mL"});
+  if(on("data-xnthem")){ const [ma,t,dv]=XN_THEM.find(x=>x[0]===v("data-xnthem"));
+    cur().lich_su.push({ma,ten:(dm.find(e=>e.ma===ma)||{}).ten||t,ngay_cach:null,ket_qua:null,tham_chieu_tren:null,don_vi:dv});
     pkPhien++; pkBan=true; luu(); render(); return }
   if(on("data-xnx")){ cur().lich_su.splice(+v("data-xnx"),1); [...oLoi.keys()].filter(k=>k.startsWith("xn-")).forEach(k=>oLoi.delete(k));
     pkPhien++; pkBan=true; luu(); render(); return }

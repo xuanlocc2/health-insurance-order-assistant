@@ -11,7 +11,9 @@ BHYT = {"co", "dieu_kien", "khong_thay", "xac_minh"}
 NGUON = {"van_ban", "tu_dung", "bac_si_duyet"}
 # Loại kiểm engine hiểu (src/engine.py kiem_tra) → khóa bắt buộc. Thêm loại mới ở engine thì thêm ở đây.
 KIEM = {"so_sanh": ("truong", "toan_tu", "gia_tri"), "nguong_theo_tuoi": ("truong", "bang"), "icd_trong": ("ds",),
-        "ai_doc": ("cau_hoi",), "lich_su_so_sanh": ("ma", "toan_tu"), "khong_cung_luot": ("ma_hoac_bi_danh",)}
+        "ai_doc": ("cau_hoi",), "lich_su_so_sanh": ("ma", "toan_tu"), "khong_cung_luot": ("ma_hoac_bi_danh",),
+        "khoang_cach_ngay": ("ma", "toi_thieu_ngay")}
+ANH = HERE.parents[1] / "web" / "can-cu"  # ảnh dòng văn bản gốc (data/van-ban/cat_anh_can_cu.py)
 TRUONG = {"nhiet_do", "mach", "nhip_tho"}  # sinh hiệu engine đọc (NHAN trong engine)
 TOAN_TU = {"<=", "<", ">=", ">", "=="}
 AP_DUNG = {"tuoi_thang", "tuoi_ngay", "nguon", "diem_mo_ho"}
@@ -73,6 +75,8 @@ def kiem(dm, dk, ts):
                 assert k.get("loai") in KIEM and not thieu, f"{m}/{v['id']}: loại kiểm lạ hoặc thiếu {thieu}: {k}"
                 assert k.get("truong", "nhiet_do") in TRUONG, f"{m}/{v['id']}: trường sinh hiệu lạ: {k['truong']}"
                 assert k.get("toan_tu", "<") in TOAN_TU, f"{m}/{v['id']}: toán tử lạ: {k['toan_tu']}"
+                if k.get("loai") == "khoang_cach_ngay":
+                    khoang(k["toi_thieu_ngay"], k.get("nen_ngay", k["toi_thieu_ngay"] + 1), f"{m}/{v['id']}")
                 assert k.get("neu_khong_khop") in (None, "ai_doc") and \
                     (k.get("neu_khong_khop") != "ai_doc" or k.get("cau_hoi")), f"{m}/{v['id']}: neu_khong_khop sai"
         for n in d["nhanh"]:
@@ -80,6 +84,9 @@ def kiem(dm, dk, ts):
             for k, v in (n.get("ap_dung") or {}).items():
                 if k in ("tuoi_thang", "tuoi_ngay"):
                     khoang(v[0], v[1], f"{m}/{n['id']}")
+        for c in d["can_cu"]:
+            for a in c.get("anh") or []:
+                assert (ANH / a).is_file(), f"{m}: thiếu ảnh căn cứ web/can-cu/{a} (chạy data/van-ban/cat_anh_can_cu.py)"
         if "tan_suat" in d:
             khoang(d["tan_suat"]["toi_thieu_gio"], d["tan_suat"]["nen_gio"] + 1, f"{m}/tan_suat")
 

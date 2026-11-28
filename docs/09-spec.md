@@ -97,6 +97,8 @@ PCT có thêm `tan_suat` và `loai_tru`:
 
 Doppler: một nhánh, một vế `{ loai: khong_cung_luot, ma_hoac_bi_danh: ["Siêu âm tim cản âm", "Siêu âm tim có cản âm"], diem_mo_ho: M-11 }`.
 
+`can_cu[]` còn có `file`, `stt_tt35`, `trang` (trang PDF), `doi_chieu` và `anh`: tên ảnh trong `web/can-cu/`, cắt đúng dòng của bảng trong PDF gốc bằng `data/van-ban/cat_anh_can_cu.py` (cần PyMuPDF), hiện trong mục "Vì sao?". Ảnh phục vụ ở `/can-cu/` (cần đăng nhập); `check_rules.py` kiểm file có tồn tại.
+
 ### Loại kiểm tra
 
 | Loại | Kết quả |
@@ -107,6 +109,7 @@ Doppler: một nhánh, một vế `{ loai: khong_cung_luot, ma_hoac_bi_danh: ["S
 | `ai_doc` | `dat` / `chua_thay` (A1). Có `toi_da: chua_thay` → `dat` bị hạ xuống `chua_thay`, giữ trích dẫn |
 | `lich_su_so_sanh` | bản ghi cùng mã gần nhất; ưu tiên `tham_chieu_tren` của bản ghi, rồi mới tới tham số. Không có lịch sử → `chua_du_du_lieu` |
 | `khong_cung_luot` | `khong_dat` nếu dịch vụ đó có trong cùng `luot_kham`, ngược lại `dat` |
+| `khoang_cach_ngay` | `{ma, toi_thieu_ngay, nen_ngay?}`: số ngày từ bản ghi cùng mã gần nhất (`ngay_cach`). `< toi_thieu_ngay` → `khong_dat`; có bản ghi chưa rõ ngày → `chua_du_du_lieu`; không có bản ghi → `dat` (docs/10 GD-19); `[toi_thieu_ngay, nen_ngay)` → `chua_du_du_lieu` kèm câu lý do riêng (vùng ± của "90 ± 3 ngày"); còn lại `dat`. Là vế, không phải `tan_suat`, để mỗi nhánh có khoảng riêng (HbA1c: nhánh a/b 87/93 ngày, nhánh c 30 ngày) |
 
 ## 3. tham-so.yaml
 

@@ -81,7 +81,9 @@ def main():
     ap.add_argument("--model")
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--timeout", type=float, default=180)
-    ap.add_argument("--only", nargs="*", help="chỉ các mã dịch vụ này")
+    # mặc định 4 dịch vụ gốc để báo cáo so được với các lượt trước; HbA1c (thêm 28/11) chạy bằng --only 23.0083.1523
+    ap.add_argument("--only", nargs="*", default=["23.0228.1483", "23.0130.1549", "18.0052.0004", "02.0085.1778"],
+                    help="chỉ các mã dịch vụ này")
     ap.add_argument("--yes", action="store_true", help="xác nhận gọi OpenAI thật")
     ap.add_argument("--ghi-chu", default="")
     a = ap.parse_args()

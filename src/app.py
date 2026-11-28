@@ -16,6 +16,7 @@ import yaml
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src import auth, do_luong, luu_tru
@@ -100,6 +101,8 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="OrderLens (demo)", lifespan=lifespan)
+# ảnh cắt đúng dòng văn bản gốc cho mục "Vì sao?" (can_cu[].anh trong dieu-kien.yaml); vẫn qua middleware đăng nhập
+app.mount("/can-cu", StaticFiles(directory=ROOT / "web" / "can-cu"), name="can-cu")
 
 
 @app.middleware("http")

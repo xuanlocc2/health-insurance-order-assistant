@@ -22,15 +22,16 @@ Dữ liệu giả, nhóm tự dựng (bắt đầu 11/11/2026), bác sĩ chưa d
 
 | Nhóm | File | Số ca | Phủ |
 |---|---|---|---|
-| A1 seed | [a1-seed.yaml](a1-seed.yaml) | 5 | Phủ định, số trong chữ, PCT hai nhánh, điều khoản loại trừ |
+| A1 seed | [a1-seed.yaml](a1-seed.yaml) | 7 | Phủ định, số trong chữ, PCT hai nhánh, điều khoản loại trừ |
 | CRP | [crp.yaml](crp.yaml) | 19 | Ngưỡng nhiệt (38,3 / 38,2 / ≤ 36), băng tuổi nhịp thở (< 2 th / 2–11 th / 1–5 tuổi / > 5 tuổi chưa có ngưỡng), nhịp tim chưa có ngưỡng, sốt theo lời kể, sinh hiệu trống, viết tắt, từ khóa bẫy, nhánh sơ sinh (rule và AI), tuổi 16, CRP theo dõi |
 | PCT | [pct.yaml](pct.yaml) | 6 | Nhiễm trùng huyết đạt, ≥ 2 cơ quan (chỉ trích, không đếm), ngoại trú thường, tần suất 48 giờ, làm lại nhưng không loại trừ, rơi vào loại trừ (PCT-06, phương án B) |
+| HbA1c | [hba1c.yaml](hba1c.yaml) | 5 | Toàn rule: tần suất theo ngày 90 ± 3 (< 87 / 87–92 / ≥ 93), chưa có trong lịch sử, ICD ngoài nhóm đái tháo đường. Thêm 28/11 |
 | Doppler + khác | [doppler-khac.yaml](doppler-khac.yaml) | 4 | Cùng lượt / khác lượt với siêu âm cản âm, Canxi ion hóa |
 | R1 danh mục | [r1-r2-r4.yaml](r1-r2-r4.yaml) | 6 | Không thấy, Xác minh, ca đoán sai (Vitamin D, IgE), dịch vụ ngoài danh sách |
 | R2 thẻ | (cùng file) | 5 | Hết hạn, đúng ngày hết hạn, mức hưởng 100% / 80%, thiếu thông tin thẻ |
 | R4 trùng | (cùng file) | 3 | Trùng cùng lượt, khác lượt |
 | Demo tổng hợp | [demo.yaml](demo.yaml) | 8 | Lượt khám 4–6 dòng, cặp cùng một bệnh nhi ở hai thời điểm (DEMO-01, DEMO-02), ca "sạch" (công cụ im lặng) |
-| **Tổng** | | **55** | + vòng lặp R1 qua 50 dịch vụ |
+| **Tổng** | | **63** | + vòng lặp R1 qua 50 dịch vụ |
 
 Còn chỗ cho 10–20 ca dựng lại từ lời kể xuất toán của bác sĩ (phiếu hỏi câu 11).
 

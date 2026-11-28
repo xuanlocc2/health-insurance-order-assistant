@@ -66,8 +66,10 @@ Mục đích: ghi một chỗ mọi điều hệ thống **đang coi là đúng*
 | GD-14 | PCT: giá trị tham chiếu 0,5 ng/mL; giới hạn 24 giờ / 48 giờ và điều khoản loại trừ áp cho mọi lượt PCT của trẻ, dù văn bản viết cho "theo dõi tình trạng nhiễm trùng nặng" | PCT làm lại < 24 giờ → Không được chi trả; 24–48 giờ → Cần xem lại | M-10, M-20 |
 | GD-15 | Doppler tim / Điện tim: "cùng một thời điểm" = cùng phiếu chỉ định trong lượt khám. "Siêu âm Doppler tim" của DM2 = dòng 18.52 trong danh mục; "Điện tâm đồ" = "Điện tim thường" | Có dịch vụ đối ứng cùng phiếu → Không được chi trả | M-11, M-19 |
 | GD-16 | Dịch vụ không có điều kiện riêng thì không cảnh báo dù ICD chỉ là triệu chứng | Siêu âm bụng + R10.4 → Phù hợp, A1 không chạy | M-14, M-16 |
-| GD-17 | Trùng dịch vụ trong cùng lượt → Cần xem lại (văn bản không có điều khoản). Không xét làm lại giữa các lượt (trừ PCT) | | M-15 |
+| GD-17 | Trùng dịch vụ trong cùng lượt → Cần xem lại (văn bản không có điều khoản). Không xét làm lại giữa các lượt (trừ PCT theo giờ và HbA1c theo ngày) | | M-15 |
 | GD-18 | Thẻ hết hạn trước ngày khám → Không được chi trả. Chưa tìm được câu văn bản nói thẳng (NGUON.md mục 7) | Mọi dòng của lượt khám ra Không được chi trả | — |
+| GD-19 | Lịch sử xét nghiệm nhập trong app (`lich_su`) là toàn bộ lịch sử của viện: không có lần làm trước cùng mã → coi như chưa làm, vế khoảng cách theo ngày đạt. Có lần làm trước chưa rõ cách đây bao nhiêu ngày → Cần xem lại (lần đó có thể là lần gần nhất). Người dùng chọn 28/11/2026 | Ca mới chẩn đoán đái tháo đường ra Phù hợp. Lần làm ở nơi khác mà không nhập vào lịch sử thì app không biết | M-22 |
+| GD-20 | HbA1c (DM2 STT 38): "đã được chẩn đoán xác định đái tháo đường" = ICD bắt đầu bằng E10–E14 hoặc O24 (điểm c: O24.4); ICD ngoài nhóm → vế trượt → Không được chi trả kèm hậu tố, như CRP nhánh d (GD-02). "90 ± 3 ngày": < 87 ngày → Không được chi trả; 87–92 ngày → Cần xem lại; ≥ 93 ngày → đạt. Điểm c (thai kỳ, insulin, 30 ngày) có vế insulin chưa mã hóa. Người dùng chọn 28/11/2026 | Trẻ tăng đường huyết chưa chẩn đoán (R73.9) ra Không được chi trả. Làm lại ở ngày 87–92 không tự kết luận. Gỡ: `dieu-kien.yaml` vế H1, H3 (`ds`), H2 (`toi_thieu_ngay`, `nen_ngay`); sửa ca HBA-01…05 | M-21, M-22 |
 
 ## 3. Giả định về hệ thống
 

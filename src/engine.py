@@ -252,6 +252,24 @@ def kiem_tra(k, ve, ctx):
         if r.get("tham_chieu_tren") is not None:  # tham chiếu của bản ghi → không phụ thuộc tham số tham_chieu
             kq["dua"] = [{**k, "_tham_so": {a: b for a, b in (k.get("_tham_so") or {}).items() if a != "tham_chieu"}}]
         return kq
+    if loai == "khoang_cach_ngay":
+        # số ngày từ lần cùng mã gần nhất (lich_su.ngay_cach): < toi_thieu_ngay không đạt; [toi_thieu, nen) Cần xem lại
+        ds = [r for r in ctx["lich_su"] if r.get("ma") == k["ma"]]
+        cach = [r["ngay_cach"] for r in ds if _la_so(r.get("ngay_cach"))]
+        n, lo = min(cach, default=None), k["toi_thieu_ngay"]
+        hi = k.get("nen_ngay", lo)
+        if n is not None and n < lo:
+            return _kq("khong_dat", "nhap", f"lần gần nhất cách {_so(n)} ngày")
+        if len(cach) < len(ds):  # lần chưa rõ ngày có thể là lần gần nhất
+            bc = "có lần làm trước chưa rõ cách đây bao nhiêu ngày"
+            return {**_kq("chua_du_du_lieu", None, bc), "ly_do": f"Điều kiện '{ve.get('mo_ta', '')}': {bc}"}
+        if n is None:
+            return _kq("dat", "nhap", "chưa có lần làm trước trong lịch sử")  # GD-19: lịch sử app = lịch sử của viện
+        bc = f"lần gần nhất cách {_so(n)} ngày"
+        if n < hi:
+            bc += f", trong khoảng {_so(lo)}–{_so(hi - 1)} ngày"
+            return {**_kq("chua_du_du_lieu", "nhap", bc), "ly_do": f"Điều kiện '{ve.get('mo_ta', '')}': {bc}"}
+        return _kq("dat", "nhap", f"{bc} ≥ {_so(hi)} ngày")
     if loai == "khong_cung_luot":
         ds = {chuan_hoa(x) for x in k["ma_hoac_bi_danh"]} | set(k["ma_hoac_bi_danh"])
         trung = [cd.get("ten") or cd.get("ma") for i, cd in enumerate(ctx["chi_dinh"], 1)
@@ -395,8 +413,8 @@ def _ly_do_r3(dk, ds, lt_kq, lt_state, tt_dk):
         for v, k in n["ves"]:
             if k["ket_qua"] == "chua_thay":
                 return tt, "ve_chua_thay", f"Điều kiện yêu cầu '{v.get('mo_ta', '')}'; phiếu khám chưa thấy nội dung tương ứng", k["dua"]
-            if k["ket_qua"] != "dat":
-                return tt, "ve_chua_du", f"Chưa đủ dữ liệu cho điều kiện '{v.get('mo_ta', '')}'", k["dua"]
+            if k["ket_qua"] != "dat":  # ly_do: vế có câu riêng (vd vùng dung sai khoang_cach_ngay)
+                return tt, "ve_chua_du", k.get("ly_do") or f"Chưa đủ dữ liệu cho điều kiện '{v.get('mo_ta', '')}'", k["dua"]
     return tt, "ve_chua_du", "Chưa đủ dữ liệu", []
 
 

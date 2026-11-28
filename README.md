@@ -49,6 +49,7 @@ bhyt-order-assistant/
 │   ├── rules.py, log.py      nạp YAML; ghi log xác nhận
 │   └── app.py                FastAPI: /check, /confirm, /cases, /danh-muc, /icd, /gia-dinh
 ├── web/index.html            màn hình mô phỏng (một file, JS thuần)
+├── web/can-cu/               ảnh cắt đúng dòng căn cứ trong PDF gốc cho "Vì sao?" (data/van-ban/cat_anh_can_cu.py)
 ├── eval/                     run_eval.py + README (đo engine + AI trên ca có nhãn)
 ├── tests/                    pytest (A1 giả lập, không gọi OpenAI)
 └── prototypes/               bản phác giao diện cũ, không dùng

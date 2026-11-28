@@ -11,7 +11,7 @@ DIEU_KIEN = ROOT / "data" / "rules" / "dieu-kien.yaml"
 LOAI = ["so_sanh", "icd", "ai_doc", "khong_cung_luot", "lich_su", "khac"]
 CAN_GIA_TRI = {"so_sanh", "icd", "khong_cung_luot"}  # loại vế mà thiếu giá trị thì phải xin duyệt
 GOLD_LOAI = {"so_sanh": "so_sanh", "nguong_theo_tuoi": "so_sanh", "icd_trong": "icd", "ai_doc": "ai_doc",
-             "lich_su_so_sanh": "lich_su", "khong_cung_luot": "khong_cung_luot"}
+             "lich_su_so_sanh": "lich_su", "khoang_cach_ngay": "lich_su", "khong_cung_luot": "khong_cung_luot"}
 BO_QUA = ["[Cột Điều kiện thanh toán]", "[Cột Tỷ lệ, mức giá thanh toán]", "Thanh toán bằng giá DVKT."]  # không phải điều kiện
 
 PROMPT = """Bạn dựng KHUNG rule từ điều kiện thanh toán BHYT của MỘT dịch vụ. Đầu vào: mã, tên và NGUYÊN VĂN ô "Điều kiện thanh toán" (văn bản pháp quy công khai). Đầu ra: JSON theo schema, để người duyệt xem. Bạn không quyết định cách hiểu.

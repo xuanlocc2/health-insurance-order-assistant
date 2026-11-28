@@ -28,6 +28,7 @@
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [8, 9]
       doi_chieu: "VBHN 17/VBHN-BYT trang 27, Danh mục 1 mục 11"
+      anh: [23.0228.1483-1.png, 23.0228.1483-2.png]
   nhanh:
     - id: a_tre_em
       trich: "Đối với trẻ em: Khi nghi ngờ có ô nhiễm trùng, có nhiệt độ cơ thể ≤ 36°C hoặc ≥ 38,3°C và có nhịp tim hoặc nhịp thở thay đổi quá giới hạn sinh lý theo tuổi."
@@ -150,6 +151,7 @@
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [9, 10]
       doi_chieu: "VBHN 17/VBHN-BYT trang 27–28, Danh mục 1 mục 12"
+      anh: [23.0130.1549-1.png, 23.0130.1549-2.png]
   nhanh:
     - id: n1_nhiem_trung_huyet
       trich: "b) Đối với trẻ em: - Chẩn đoán và theo dõi các trường hợp nhiễm trùng huyết;"
@@ -212,6 +214,7 @@
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [22]
       doi_chieu: "VBHN 17/VBHN-BYT trang 51, Danh mục 2 mục 109"
+      anh: [18.0052.0004-1.png]
   nhanh:
     - id: khong_cung_can_am
       ve:
@@ -244,6 +247,7 @@
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [21]
       doi_chieu: "VBHN 17/VBHN-BYT trang 50, Danh mục 2 mục 104"
+      anh: [02.0085.1778-1.png]
   nhanh:
     - id: khong_cung_lap_trinh_may_tao_nhip
       ve:
@@ -256,3 +260,61 @@
             nguon: tu_dung
             diem_mo_ho: M-19
   diem_mo_ho: [M-19]
+
+"23.0083.1523":
+  ten: "Định lượng HbA1c [Máu]"
+  ten_trong_van_ban: "Định lượng HbA1c [Máu] để xác định phác đồ điều trị hoặc để đánh giá kết quả điều trị bệnh đái tháo đường"
+  nguyen_van: >-
+    a) Thanh toán cho xét nghiệm định lượng HbA1c trong máu đối với trường hợp đã được chẩn đoán xác định đái
+    tháo đường để xác định phác đồ điều trị nếu chưa thực hiện xét nghiệm HbA1c trong vòng 90 ± 3 (chín mươi
+    cộng trừ 3) ngày.
+    b) Thanh toán cho xét nghiệm từ lần thứ 2 trở đi để đánh giá kết quả điều trị bệnh đái tháo đường tối thiểu sau mỗi
+    90 ± 3 (chín mươi cộng trừ 3) ngày.
+    c) Trường hợp đái tháo đường thai kỳ có điều trị bằng insulin, thực hiện xét nghiệm HbA1C mỗi 30 ngày 01
+    lần.
+  can_cu:
+    - van_ban: "TT 35/2016/TT-BYT, sửa đổi bởi TT 39/2024/TT-BYT"
+      phu_luc: "Danh mục 2 (phụ lục TT 39/2024; STT theo TT 35: 84)"
+      stt: 38
+      stt_tt35: 84
+      file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
+      trang: [20]
+      doi_chieu: "VBHN 17/VBHN-BYT trang 47 (bản scan), Danh mục 2 mục 84"
+      anh: [23.0083.1523-1.png]
+  nhanh:
+    # a và b gộp một nhánh: cùng yêu cầu đã chẩn đoán đái tháo đường và cách lần HbA1c trước 90 ± 3 ngày.
+    # Mục đích (xác định phác đồ / đánh giá kết quả điều trị) không kiểm: HbA1c của người đã chẩn đoán thuộc một trong hai.
+    - id: ab_da_chan_doan
+      trich: "a) Thanh toán cho xét nghiệm định lượng HbA1c trong máu đối với trường hợp đã được chẩn đoán xác định đái tháo đường để xác định phác đồ điều trị nếu chưa thực hiện xét nghiệm HbA1c trong vòng 90 ± 3 (chín mươi cộng trừ 3) ngày. b) Thanh toán cho xét nghiệm từ lần thứ 2 trở đi để đánh giá kết quả điều trị bệnh đái tháo đường tối thiểu sau mỗi 90 ± 3 (chín mươi cộng trừ 3) ngày."
+      ve:
+        - id: H1
+          mo_ta: "Đã chẩn đoán đái tháo đường (ICD E10–E14, O24)"
+          trich: "đối với trường hợp đã được chẩn đoán xác định đái tháo đường"
+          kiem:
+            loai: icd_trong
+            ds: [E10, E11, E12, E13, E14, O24]   # nhóm ICD đái tháo đường tự chọn (M-21); ngoài nhóm → Không được chi trả (chọn 28/11)
+            nguon: tu_dung
+            diem_mo_ho: M-21
+        - id: H2
+          mo_ta: "Lần HbA1c trước cách ít nhất 90 ± 3 ngày"
+          trich: "tối thiểu sau mỗi 90 ± 3 (chín mươi cộng trừ 3) ngày"
+          kiem:
+            loai: khoang_cach_ngay
+            ma: "23.0083.1523"
+            toi_thieu_ngay: 87   # 90 − 3: dưới mức này không đạt
+            nen_ngay: 93         # [87, 93) nằm trong dung sai ± 3 → Cần xem lại (chọn 28/11, như PCT 24/48 giờ)
+            nguon: tu_dung       # 90 và 3 có trong văn bản; cách chia ba mức là của nhóm (M-22)
+            diem_mo_ho: M-22
+    - id: c_thai_ky_insulin
+      trich: "c) Trường hợp đái tháo đường thai kỳ có điều trị bằng insulin, thực hiện xét nghiệm HbA1C mỗi 30 ngày 01 lần."
+      ve:
+        - id: H3
+          mo_ta: "Đái tháo đường thai kỳ (ICD O24.4)"
+          kiem: { loai: icd_trong, ds: [O24.4], nguon: tu_dung, diem_mo_ho: M-21 }
+        # Chưa mã hóa (ngoài phạm vi Nhi): không có `kiem` → nhánh chỉ còn sống khi có ICD O24.4, khi đó Cần xem lại.
+        - { id: H4, mo_ta: "Có điều trị bằng insulin — chưa mã hóa" }
+        - id: H5
+          mo_ta: "Lần HbA1c trước cách ít nhất 30 ngày"
+          trich: "thực hiện xét nghiệm HbA1C mỗi 30 ngày 01 lần"
+          kiem: { loai: khoang_cach_ngay, ma: "23.0083.1523", toi_thieu_ngay: 30 }
+  diem_mo_ho: [M-21, M-22]

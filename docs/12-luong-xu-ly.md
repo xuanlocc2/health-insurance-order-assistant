@@ -42,7 +42,7 @@ Văn bản nào ra quy tắc nào, ở trang nào: [NGUON.md mục 1](../data/ru
 | File | Việc | Chi tiết |
 |---|---|---|
 | [danh-muc.yaml](../data/rules/danh-muc.yaml) | R1: 50 dịch vụ, trạng thái `co` / `dieu_kien` / `khong_thay` / `xac_minh` | [NGUON.md mục 2](../data/rules/NGUON.md) |
-| [dieu-kien.yaml](../data/rules/dieu-kien.yaml) | R3: điều kiện của dịch vụ `dieu_kien` (MVP: CRP, PCT, Doppler, Điện tim) | Schema: [09-spec mục 2](09-spec.md#2-schema-điều-kiện-dieu-kienyaml) |
+| [dieu-kien.yaml](../data/rules/dieu-kien.yaml) | R3: điều kiện của dịch vụ `dieu_kien` (MVP: CRP, PCT, Doppler, Điện tim; HbA1c thêm 28/11) | Schema: [09-spec mục 2](09-spec.md#2-schema-điều-kiện-dieu-kienyaml) |
 | [tham-so.yaml](../data/rules/tham-so.yaml) | Ngưỡng, bảng tự dựng, khoảng hợp lệ để chặn số AI trích nhầm | [09-spec mục 3](09-spec.md#3-tham-soyaml) |
 | [NGUON.md](../data/rules/NGUON.md) | Mỗi quy tắc: file, trang PDF, câu nguyên văn, phần nào là cách hiểu | |
 | [AUDIT.md](../data/rules/AUDIT.md) | Kiểm tra độc lập 14/11, các phát hiện B-x, M-x và cách đã xử lý | |
@@ -93,7 +93,7 @@ Một lượt khám gồm: `luot_kham`, `ngay_kham`, bệnh nhân (tuổi, thẻ
 
 ### 3.2. Các bước rule
 
-Thứ tự R2 thẻ → R1 danh mục → R4 trùng → tần suất (PCT) → R3 điều kiện. Trạng thái dòng là trạng thái **nặng nhất** trong các bước. Chi tiết từng bước: [09-spec mục 5](09-spec.md#5-luồng-xử-lý-một-dòng). Bảng loại kiểm (`so_sanh`, `nguong_theo_tuoi`, `icd_trong`, `ai_doc`, `lich_su_so_sanh`, `khong_cung_luot`): [09-spec mục 2, "Loại kiểm tra"](09-spec.md#loại-kiểm-tra).
+Thứ tự R2 thẻ → R1 danh mục → R4 trùng → tần suất (PCT) → R3 điều kiện. Trạng thái dòng là trạng thái **nặng nhất** trong các bước. Chi tiết từng bước: [09-spec mục 5](09-spec.md#5-luồng-xử-lý-một-dòng). Bảng loại kiểm (`so_sanh`, `nguong_theo_tuoi`, `icd_trong`, `ai_doc`, `lich_su_so_sanh`, `khoang_cach_ngay`, `khong_cung_luot`): [09-spec mục 2, "Loại kiểm tra"](09-spec.md#loại-kiểm-tra).
 
 **Hai pha cho cả lượt:** pha 1 chạy rule cho mọi dòng và gom mọi câu hỏi AI (và các ô sinh hiệu còn trống cần AI trích số). Sau đó gọi A1 **một lần** cho cả lượt; từ 27/11 yêu cầu này được gửi song song `A1_SO_MAU` lần (mặc định 3) và vế chỉ "đạt" khi mọi lần đều đạt ([09-spec mục 7](09-spec.md#7-a1)). Pha 2 điền kết quả A1 vào từng dòng rồi gộp. Dòng nào đã trượt ở mọi nhánh bằng dữ liệu nhập thì không hỏi AI.
 
@@ -165,7 +165,7 @@ Nếu phiếu chỉ ghi "Ho, sốt 2 ngày, thở nhanh." (ca A1-06), V3 là `ch
 |---|---|---|
 | Trạng thái dòng | Phù hợp quy tắc BHYT / Đủ căn cứ · bác sĩ xác nhận / Cần xem lại / Không được chi trả. Dòng chỉ khớp danh mục (không có điều kiện riêng) hiện "Có trong danh mục BHYT" | [09-spec mục 8](09-spec.md#8-đầu-ra-một-dòng), [02](02-giai-phap.md) |
 | Ô BHYT gợi ý | Phù hợp → tích; Đủ căn cứ → tích + tô màu, ô tích màu xanh ngọc tới khi bác sĩ đổi; Không được chi trả → trống; Cần xem lại → bác sĩ tự chọn | 09-spec mục 8 |
-| "Vì sao?" | Mẫu câu + nguyên văn căn cứ từ YAML, không dùng LLM. Checklist từng điều kiện, cột bằng chứng là **mọi** đoạn AI trích (`trich_dan` + `trich_them`), tô trong phiếu khám | 09-spec mục 8, 10 |
+| "Vì sao?" | Mẫu câu + nguyên văn căn cứ từ YAML, không dùng LLM. Dưới nguyên văn có ảnh cắt đúng dòng trong PDF gốc (`can_cu[].anh`, `web/can-cu/`). Checklist từng điều kiện, cột bằng chứng là **mọi** đoạn AI trích (`trich_dan` + `trich_them`), tô trong phiếu khám | 09-spec mục 8, 10 |
 | Giả định | Lý do trên màn hình bỏ hậu tố "(cách hiểu tạm M-xx…)", thay bằng dấu * bấm được; nút "Giả định (n)" ở đầu danh sách mở bảng M-xx đang dùng / tất cả, đọc từ docs/06 qua `GET /gia-dinh`. Log vẫn giữ nguyên câu có hậu tố | [06](06-diem-mo-ho-bac-si-duyet.md) |
 | Nhắc thiếu chẩn đoán chính | Hiện trong khung Chẩn đoán ICD, không đổi trạng thái dòng (QĐ 4750) | [02](02-giai-phap.md) |
 | Bác sĩ xác nhận | Đổi ô BHYT, ghi lý do (chọn + ghi chú) ở bất kỳ dòng nào, sửa phiếu khám bằng nút "Chỉnh sửa" → "Xác nhận sửa" | [07-prd](07-prd.md) F-02, F-12, F-13 |

@@ -239,6 +239,32 @@ def test_tan_suat_duoi_24h_khong_hoi_a1(rules):
     assert a1.calls == []
 
 
+# ---------- khoảng cách theo ngày (vế khoang_cach_ngay, kiểu HbA1c 90 ± 3 ngày) ----------
+
+KC = "Điều kiện 'Lần trước cách ≥ 90 ± 3 ngày': "
+
+
+@pytest.mark.parametrize("ngay, ky, ly_do", [
+    ([60], KHONG_TRA, "Lần trước cách ≥ 90 ± 3 ngày: lần gần nhất cách 60 ngày chưa đạt"),
+    ([200, 86], KHONG_TRA, "Lần trước cách ≥ 90 ± 3 ngày: lần gần nhất cách 86 ngày chưa đạt"),  # lấy lần gần nhất
+    ([87], XEM_LAI, KC + "lần gần nhất cách 87 ngày, trong khoảng 87–92 ngày"),
+    ([92], XEM_LAI, KC + "lần gần nhất cách 92 ngày, trong khoảng 87–92 ngày"),
+    ([93], PHU_HOP, None),
+    ([], PHU_HOP, None),                                                    # GD-19: chưa có trong lịch sử = chưa làm
+    ([None], XEM_LAI, KC + "có lần làm trước chưa rõ cách đây bao nhiêu ngày"),
+    ([120, None], XEM_LAI, KC + "có lần làm trước chưa rõ cách đây bao nhiêu ngày"),  # lần chưa rõ ngày có thể gần hơn
+    ([50, None], KHONG_TRA, "Lần trước cách ≥ 90 ± 3 ngày: lần gần nhất cách 50 ngày chưa đạt"),
+])
+def test_khoang_cach_ngay(ngay, ky, ly_do):
+    r = SimpleNamespace(danh_muc=[{"ma": "X", "ten": "X", "bhyt": "dieu_kien"}], tham_so={}, phien_ban_rule="t",
+                        dieu_kien={"X": {"nhanh": [{"id": "n", "ve": [{"id": "K", "mo_ta": "Lần trước cách ≥ 90 ± 3 ngày",
+                                   "kiem": {"loai": "khoang_cach_ngay", "ma": "X", "toi_thieu_ngay": 87, "nen_ngay": 93}}]}]}})
+    d = row(check(luot(["X"], lich_su=[{"ma": "X", "ngay_cach": n} for n in ngay] + [{"ma": "Y", "ngay_cach": 1}]), r, None))
+    assert d["trang_thai"] == ky
+    if ly_do:
+        assert d["ly_do"] == ly_do
+
+
 # ---------- R4 ----------
 
 def test_r4_hai_dong_ma_null_khac_ten(rules):

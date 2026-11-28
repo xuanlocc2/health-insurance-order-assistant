@@ -315,9 +315,20 @@ def test_trich_rule_can_dang_nhap(client):
     assert client.get("/trich-rule").status_code == 200
 
 
+def test_anh_can_cu_can_dang_nhap(client):
+    # ảnh cắt dòng văn bản gốc cho "Vì sao?": mọi can_cu[].anh phải tải được, và vẫn qua cổng đăng nhập
+    anh = [a for e in app_mod._dieu_kien().values() for c in e.get("can_cu") or [] for a in c.get("anh") or []]
+    assert anh
+    khach = TestClient(app_mod.app, base_url="http://127.0.0.1")
+    assert khach.get(f"/can-cu/{anh[0]}").status_code == 401
+    for a in anh:
+        r = client.get(f"/can-cu/{a}")
+        assert r.status_code == 200 and r.headers["content-type"] == "image/png"
+
+
 def test_trich_rule_bao_cao_chi_nhan_ten_trong_thu_muc(client):
     du_lieu = client.get("/trich-rule/du-lieu").json()
-    assert len(du_lieu["dich_vu"]) == 4 and du_lieu["co_the_chay"] is False
+    assert len(du_lieu["dich_vu"]) == len(app_mod._dieu_kien()) and du_lieu["co_the_chay"] is False
     for ten in ("..%2F..%2Fdata%2Frules%2Fdieu-kien", "trich-rule-19990101-000000", "trich-rule-..%2Fx"):
         assert client.get(f"/trich-rule/bao-cao/{ten}").status_code == 404
     for b in du_lieu["bao_cao"]:  # báo cáo thật đã lưu: dựng lại được, mọi vế có vi_tri hoặc bị đánh dấu không nguyên văn

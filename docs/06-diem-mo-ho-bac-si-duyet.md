@@ -59,3 +59,10 @@ Theo ranh giới đã chốt, tool chỉ cảnh báo khi có căn cứ thành v�
 |---|---|---|---|---|
 | M-17 | Nhiệt độ, mạch, nhịp thở có ô riêng trên Eform/VIS không, hay chỉ ghi trong phiếu khám? | Rule đọc được trực tiếp hay phải nhờ A1 trích | Có ô riêng nhưng hay để trống (mock có cả hai kiểu) | |
 | M-18 | ICD nhập trước hay sau khi tích BHYT? (trùng câu hỏi mở ở [04-rui-ro.md](04-rui-ro.md)) | Bao nhiêu dòng "chưa đủ dữ liệu" khi chưa có ICD | Mỗi lần kiểm tra chạy mọi rule trên dữ liệu đang có, tự chạy lại khi thêm ICD/chỉ định (16/11: bỏ "lần tích 1/2"); vế cần ICD mà chưa có → "chưa đủ dữ liệu" (chốt 12/11) | |
+
+## F. HbA1c (Danh mục 2, STT 38; thêm 28/11/2026, ngoài danh sách 50)
+
+| Mã | Câu hỏi | Vì sao mơ hồ | Cách hiểu tạm | Bác sĩ trả lời |
+|---|---|---|---|---|
+| M-21 | HbA1c (DM2 STT 38, STT theo TT 35: 84: *"đối với trường hợp đã được chẩn đoán xác định đái tháo đường"*; điểm c: *"đái tháo đường thai kỳ có điều trị bằng insulin"*): "đã chẩn đoán xác định" kiểm bằng những mã ICD nào? | Văn bản không nêu mã ICD | ICD bắt đầu bằng E10–E14 hoặc O24 (điểm c: O24.4). ICD khác → vế trượt → Không được chi trả kèm hậu tố, như CRP nhánh d ([10 GD-20](10-gia-dinh.md)). "Có điều trị bằng insulin" chưa mã hóa nên điểm c luôn Cần xem lại | |
+| M-22 | HbA1c *"trong vòng 90 ± 3 (chín mươi cộng trừ 3) ngày"*, *"tối thiểu sau mỗi 90 ± 3 ngày"*: làm lại ở ngày 87–92 có được thanh toán không? Lần làm ở nơi khác (không có trong lịch sử của viện) có tính không? | "± 3" không nói là dung sai cho phép hay vùng chưa rõ; app chỉ thấy lịch sử đã nhập | < 87 ngày → Không được chi trả; 87–92 ngày → Cần xem lại; ≥ 93 ngày → đạt. Không có lần trước trong lịch sử → coi như chưa làm ([10 GD-19, GD-20](10-gia-dinh.md)) | |
