@@ -8,3 +8,8 @@ data/ca-tu-tao.yaml
 data/ca-tu-tao.tmp
 experiments/cache/
 experiments/~$*.xlsx
+
+# ảnh chụp màn hình chứa thông tin bệnh nhân
+prototypes/**/*.jpg
+prototypes/**/*.jpeg
+prototypes/**/*.png
