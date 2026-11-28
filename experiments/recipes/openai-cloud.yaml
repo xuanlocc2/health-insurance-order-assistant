@@ -1,0 +1,9 @@
+# Mốc K0: cấu hình A1 hiện tại (docs/12 mục 5: gpt-6-luna, effort low). Model lấy từ OPENAI_MODEL trong .env.
+# Tốn tiền: run.py đòi --yes. Model suy luận thường không nhận temperature, nên để trống;
+# khi đó n > 1 chỉ phân biệt mẫu nhờ tính ngẫu nhiên có sẵn của model.
+model_env: OPENAI_MODEL
+reasoning_effort: low
+timeout_s: 20
+n: 3
+paid: true
+ghi_chu: "Mốc cloud, giống eval live hiện tại."
