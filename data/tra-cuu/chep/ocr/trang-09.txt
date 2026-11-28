@@ -1,0 +1,40 @@
+9
+Ví dụ thời gian tổ chức khám bệnh là 10 giờ (do làm thêm 2 giờ) thì số
+hơI khảm của mỗi bàn khám cho 10 giờ làm việc là 65:8xlO = 81 lượt.
+Điều 4c. Xác định số ngày giường, áp dụng mức giá và thanh toán
+tiền ngày giường giữa cơ quan bảo hiểm xã hội và cơ sở khám bệnh, chữa
+bệnh 12
+1. Xác đinh số ngày giường điều trị nội trú để thanh toán tiền giường bệnh:
+a) Số ngày điều trị nội trú bằng ngày ra viện trừ (-) ngày vào viện cộng
+(+) 1: áp dụng đối với các trường hợp:
+- Người bệdì đang điều trị nội trú tử vong hoặc diễn biến nặng lên và gia
+didI xin về hoặc chuyển cơ sở khảm bệnh, chữa bệnh;
+- Người bệnh đã được điều trị qua giai đoạn cấp cứu nhưng vẫn cần tiếp
+tục điều trị nội trú được chuyển đến cơ sở khám bệnh, chữa bệnh khác;
+b) Số ngày điều trị nội trú bằng ngày ra viện trừ (-) ngày vào viện: áp
+dụng đối với các trường hợp còn lại;
+c) Trường hợp người bệnh vào viện và ra viện trong cùng một ngày (hoặc
+vào viện ngày hôm trước, ra ngày hôm sau) có thời gian điều trị trên 04 giờ đến
+dưới 24 giờ thì được tính là 01 ngày điều trị. Trường hợp người bệnh vào khoa
+cấp cứu, không qua khoa khám bệnh, có thời gian cấp cứu, điều trị từ 04 giờ trở
+xuống (kể cả trường hợp ra viện, vào viện hoặc chuyển viện, tử vong) được
+thanh toán tiền khám bệnh, tiền thuốc, thiết bị y tế và các dịch vụ kỹ thuật,
+không thanh toán tiền ngày giường bệnh hồi sức cấp cứu;
+d) Trường hợp người bệnh vào viện và ra viện có thời gian điều trị từ 04
+giờ trở xuống thì được thanh toán tiền khám bệnh, tiền thuốc, thiết bị y tế và các
+dịch vụ kỹ thuật mà người bệnh đã sử dụng, không được tính tiền ngày giường
+bệnh điều trị nội trú.
+2. Trường hợp trong cùng một ngày người bệnh chuyển 02 khoa thì mỗi
+khoa chỉ được tính 1/2 ngày. Trường hợp trong cùng một ngày người bệnh
+chuyển từ 03 khoa trở lên thì giá dịch vụ ngày giường bệnh hôm đó được tính
+bằng trung bình cộng tiền ngày giường bệnh tại khoa có thời gian nằm điều trị
+trên 04 giờ có mức giá tiền ngày giường bệnh cao nhất và tại khoa có thời gian
+nằm điều trị trên 04 giờ có mức giá tiền ngày giường bệnh thấp nhất.
+3. Giá dịch vụ ngày giường bệnh ngoại khoa, bỏng: áp dụng tối đa không
+quá 10 ngày sau phẫu thuật áp dụng cả với trường hợp người bệnh được điều trị
+tại một cơ sở khám bệnh, chữa bệnh hoặc chuyển người bệnh đến các cơ sở
+khám bệnh, chữa bệnh khác. Từ ngày thứ 11 sau phẫu thuật trở đi thì áp dụng
+mức giá ngày giường nội khoa của khoa tương ứng.
+12 Điều này được bổ sung theo quy định tại khoản 4 Điều 1 Thông tư số 39/2024/H-BYT, 
+có hiệu IỰC
+thi hành kể từ ngày 01 tháng 01 năm 2025.

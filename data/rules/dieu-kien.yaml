@@ -25,6 +25,7 @@
       phu_luc: "Danh mục 1 (phụ lục TT 39/2024; STT theo TT 35: 11)"
       stt: 7
       stt_tt35: 11
+      muc_tra_cuu: dm1-11   # neo trên trang /van-ban (data/tra-cuu/vbhn-17-2024.yaml)
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [8, 9]
       doi_chieu: "VBHN 17/VBHN-BYT trang 27, Danh mục 1 mục 11"
@@ -148,6 +149,7 @@
       phu_luc: "Danh mục 1 (phụ lục TT 39/2024; STT theo TT 35: 12)"
       stt: 8
       stt_tt35: 12
+      muc_tra_cuu: dm1-12   # neo trên trang /van-ban (data/tra-cuu/vbhn-17-2024.yaml)
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [9, 10]
       doi_chieu: "VBHN 17/VBHN-BYT trang 27–28, Danh mục 1 mục 12"
@@ -211,6 +213,7 @@
       phu_luc: "Danh mục 2 (phụ lục TT 39/2024; STT theo TT 35: 109)"
       stt: 48
       stt_tt35: 109
+      muc_tra_cuu: dm2-109   # neo trên trang /van-ban (data/tra-cuu/vbhn-17-2024.yaml)
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [22]
       doi_chieu: "VBHN 17/VBHN-BYT trang 51, Danh mục 2 mục 109"
@@ -244,6 +247,7 @@
       phu_luc: "Danh mục 2 (phụ lục TT 39/2024; STT theo TT 35: 104; dòng Lập trình máy tạo nhịp tim)"
       stt: 47
       stt_tt35: 104
+      muc_tra_cuu: dm2-104   # neo trên trang /van-ban (data/tra-cuu/vbhn-17-2024.yaml)
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [21]
       doi_chieu: "VBHN 17/VBHN-BYT trang 50, Danh mục 2 mục 104"
@@ -277,6 +281,7 @@
       phu_luc: "Danh mục 2 (phụ lục TT 39/2024; STT theo TT 35: 84)"
       stt: 38
       stt_tt35: 84
+      muc_tra_cuu: dm2-84   # neo trên trang /van-ban (data/tra-cuu/vbhn-17-2024.yaml)
       file: data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf
       trang: [20]
       doi_chieu: "VBHN 17/VBHN-BYT trang 47 (bản scan), Danh mục 2 mục 84"

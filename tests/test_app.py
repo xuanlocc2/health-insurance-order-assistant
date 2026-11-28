@@ -73,7 +73,8 @@ def test_cases_strip_and_defaults(client):
 def test_danh_muc(client, monkeypatch):
     r = type("R", (), {"danh_muc": [{"ma": "23.0228.1483", "ten": "Định lượng CRP", "bi_danh": ["CRP"], "bhyt": "co"}]})()
     monkeypatch.setitem(app_mod.state, "rules", r)
-    assert client.get("/danh-muc").json() == [{"ma": "23.0228.1483", "ten": "Định lượng CRP", "bi_danh": ["CRP"]}]
+    assert client.get("/danh-muc").json() == [{"ma": "23.0228.1483", "ten": "Định lượng CRP", "bi_danh": ["CRP"], "bhyt": "co",
+                                                "nguon": None, "diem_mo_ho": None, "can_cu": None, "muc_tra_cuu": []}]
 
 
 def test_icd(client):

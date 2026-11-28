@@ -18,6 +18,7 @@ data/ca-tu-tao.tmp
 
 # Tài liệu gốc 150 MB và phần app không dùng khi chạy
 data/van-ban/
+data/tra-cuu/chep/
 eval/
 research/
 slides/

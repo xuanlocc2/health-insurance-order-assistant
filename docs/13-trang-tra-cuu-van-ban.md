@@ -1,6 +1,6 @@
 # 13. Trang tra cứu văn bản gốc (TT 35/2016 hợp nhất)
 
-*Thiết kế 21/11/2026. Trạng thái: chờ duyệt.*
+*Thiết kế 21/11/2026. Trạng thái: đợt 1 đã làm 28/11/2026, chạy ở máy; lên Vercel do anh Giang quyết (buổi đo Before/After chưa bắt đầu tính tới 28/11). Đợt 2 chưa làm. Chỗ làm khác thiết kế: mục 8.*
 
 ## 1. Để làm gì
 
@@ -153,11 +153,12 @@ Quy ước chữ: giữ lỗi in của bản gốc. Giữ xuống dòng ở đ�
 
 ### 6.4. Link từ màn chỉ định
 
-- Trong `dieu-kien.yaml`, thêm vào mỗi phần tử `can_cu` trường `muc_tra_cuu: dm1-11`. Hiện có 4 dịch vụ:
+- Trong `dieu-kien.yaml`, thêm vào mỗi phần tử `can_cu` trường `muc_tra_cuu: dm1-11`. Hiện có 5 dịch vụ:
   - CRP: `dm1-11`
   - PCT: `dm1-12`
   - Doppler tim: `dm2-109`
   - Lập trình máy tạo nhịp: `dm2-104`
+  - HbA1c: `dm2-84`
 
   Engine đã chuyển nguyên các trường của `can_cu` ra (`_can_cu` trong [src/engine.py](../src/engine.py)), nên không phải sửa engine.
 - Trong `web/index.html`, hàm `canCu()` và chỗ vẽ `<cite>`:
@@ -165,6 +166,7 @@ Quy ước chữ: giữ lỗi in của bản gốc. Giữ xuống dòng ở đ�
   - căn cứ TT 23 PL01 (có `file`, `trang`) → thêm link "PDF gốc tr. N ↗" sang bản trên chinhphu.vn (`https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/10/23-byt-kem.pdf`).
   - Cách gắn URL cho TT 23 (thêm trường vào YAML, hay bảng tra theo `file` trong JS) để người làm chọn.
 - Căn cứ của lời nhắc (QĐ 4750) giữ nguyên.
+- **Nút ⓘ** (thêm 28/11 theo yêu cầu người dùng): nút tròn 14px cạnh tên dịch vụ trong danh sách gợi ý khi gõ và trong lưới nhóm. Bấm mở hộp thông tin chung: trạng thái danh mục, "Điều kiện thanh toán: TT 35/2016 (hợp nhất), Danh mục X, mục Y · Đọc văn bản ↗", các căn cứ kèm "PDF gốc tr. N ↗", và dòng "Thông tin chung của dịch vụ, chưa phải kết quả kiểm tra cho bệnh nhân này". Bấm ⓘ không thêm dịch vụ, không tích ô, không đóng danh sách gợi ý. Ẩn trong buổi đo (`body.dang-do`). Dữ liệu lấy từ `GET /danh-muc` (thêm `bhyt`, `nguon`, `diem_mo_ho`, `can_cu`, `muc_tra_cuu`).
 
 ### 6.5. Kiểm tra
 
@@ -193,3 +195,17 @@ Sau mỗi đợt, cập nhật [docs/12-luong-xu-ly.md](12-luong-xu-ly.md) (mộ
 - Có viết thêm bước tự so mục TT 39 với lớp chữ PDF hay không (ví dụ so tập từ). Nên làm nếu rẻ.
 - Trang đầu và trang cuối chính xác của từng phần trong VBHN 17 (Danh mục 2 bắt đầu ở trang nào chưa xác định).
 - Kiểm tra số trang file trên chinhphu.vn có khớp file trong `data/van-ban/` không. Nếu không khớp thì dùng số trang của file trên chinhphu.vn cho link.
+
+## 8. Đã làm đợt 1 (28/11/2026), chỗ khác thiết kế
+
+- **Danh mục 1 lưu theo hàng con:** `hang: [{dieu_kien, ty_le}]` thay cho hai trường `dieu_kien`, `ty_le`. Bảng gốc ghép từng điểm với tỷ lệ riêng (mục 4, 5, 7 có 3–4 cặp), gộp lại sẽ mất cặp nào đi với cặp nào. Trang hiện Danh mục 1 thành bảng hai cột như văn bản.
+- **Chép phụ lục TT 39:** tách theo tọa độ dòng của lớp chữ PDF (PyMuPDF) và đường kẻ bảng, không dùng `pdftotext -layout`. Xuống đoạn theo: ký hiệu điểm (a), 1., gạch đầu dòng chữ hoa), dòng hết câu mà dừng sớm so với lề phải, hoặc sang hàng con. Lượt soát so từng mục với ảnh trang.
+- **Lỗi in giữ nguyên:** "Bộ Y tể" (VBHN 17 tr. 3), "DVKTcho", "ác tínhHodgkin", "thanh toán bàng giá", dấu chấm thừa có gạch ngang trong bản gốc. Hai chỗ sửa vì lớp chữ PDF làm sai, không phải văn bản sai: "PCR- SSP" → "PCR-SSP" (gạch nối cuối dòng), "131I" → "¹³¹I" (chữ nhỏ trên bị mất).
+- **`chua_chep`** là danh sách STT (DM1: 6 mục, DM2: 58 mục). Chưa xác định được trang của từng mục trong VBHN 17, nên dòng "chưa chép" trỏ cả khoảng trang của danh mục (tr. 20–30, 31–51).
+- **Khớp chữ rule:** so *chứa* sau khi gộp khoảng trắng, không so bằng, vì điện tim chỉ trích một câu của mục 104.
+- **Bản chép và script** nằm ở `data/tra-cuu/chep/` (không lên Vercel):
+  - `than/A`, `than/B`: hai lượt chép độc lập trang 1–19, 51, 52 của VBHN 17 theo `than/QUY-UOC.md` (một lượt có OCR làm gợi ý, một lượt chỉ xem ảnh); `ocr/`: lớp OCR làm phiếu thứ ba. So hai lượt: `python data/tra-cuu/chep/so_ab.py data/tra-cuu/chep 1 2 3`.
+  - Chỗ hai lượt khác nhau đã chốt bằng ảnh nằm trong `SUA` của `dung_yaml.py`.
+  - `tach_tt39.py` (cần PyMuPDF) tách phụ lục TT 39 ra `tt39.json`. Dựng lại YAML: `python -X utf8 data/tra-cuu/chep/dung_yaml.py`; bản dựng lại 28/11 khớp từng byte phần dữ liệu.
+  - Đợt 2 chép tiếp vào đây theo cùng quy ước.
+- Số trang file trên chinhphu.vn trùng file trong `data/van-ban/` (cùng SHA-256), link dùng số trang của file.

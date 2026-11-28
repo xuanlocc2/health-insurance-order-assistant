@@ -1,0 +1,43 @@
+10
+Trong thời gian 10 ngày sau phẫu thuật, người bệnh được chuyển đến cơ
+sở khám bệnh, chữa bệnh khác thì cơ sở khám bệnh, chữa bệnh nơi tiếp nhận
+người bệnh được áp dụng giá dịch vụ ngày giường bệnh ngoại khoa, bỏng theo
+loại phẫu thuật thực hiện trên người bệnh. Số ngày cơ sở khám bệnh, chữa bệnh
+nơi tiếp nhận người bệnh được thanh toán bằng 10 ngày trừ đi số ngày người
+bệnh đã điều trị tại cơ sở khám bệnh, chữa bệnh nơi chuyển đi. Cơ sở khám
+bệnh, chữa bệnh nơi chuyển đi phải ghi ngày thực hiện phẫu thuật trên giấy
+chuyển cơ sở khám bệnh, chữa bệnh.
+_Trường hợp người bệnh sau phẫu thuật cần tiếp tục điều trị hậu phẫu đồng
+thời cần điều trị nội trú tại khoa lâm sàng khác thì được được áp dụng mức giá
+ngày giường ngoại khoa tối đa không quá 10 ngày sau phẫu thuật.
+Ví dụ: Người bệnh A sau phẫu thuật thận được bác sỹ chỉ định tiếp tục
+điều trị bệnh thận thì được chuyển về khoa thận tiết niệu (khoa nội) để tiếp tục
+điều trị thì được áp dụng mức giá ngày giường ngoại khoa tối đa không quá 10
+ngày sau phẫu thuật. Từ ngày thứ 11 trở đi thì áp dụng mức giá ngày giường
+đang áp dụng đối với khoa thận tiết niệu.
+4. Giá dịch vụ ngày giường bệnh được tính như sau:
+a) Tính 01 người/01 giường;
+b) Trường hợp ở cùng một thời điểm phải nằm ghép 02 người/01 giường
+thì chỉ được thanh toán 1/2 mức giá dịch vụ ngày giường bệnh tương ứng.
+Trường hợp nằm ghép từ 03 người trở lên thì chỉ được thanh toán 1/3 mức giá
+ngày giường bệnh tương ứng;
+c) Trường hợp bệnh viện thay đổi quy mô giường bệnh theo quy định tại
+khoản 3 Điều 67 Nghị định số 96/2023/NĐ-CP thì số giường bố sung được
+thanh toán theo mức giá được cấp có thẩm quyền phê duyệt.
+5 . (Jiá dịch vụ ngày giường bệnh điều trị Hồi sức tích cực (ICU) 
+được áp
+dụng trong các trường hợp sau:
+a) Cơ sở khám bệnh, chữa bệnh có giường bệnh điều trị Hồi sức tích cực
+(ICU) trong bộ phận chuyên môn: Hồi sức tích cực, Chống độc, Hồi sức tích cực
+- (_、hống độc, Cấp cứu - Hồi sức tích cực - Chống độc đáp ứng đầy đủ các điều
+kiện để hoạt động theo Quyết định số 01/2008/QĐ-BYT ngày 21 tháng 01 năm
+2008 của Bộ trưởng Bộ Y tế về việc ban hành quy chế cấp cứu, hồi sức tích cực
+và chống độc (sau đây gọi là Quyết định số 01/2C)08/QĐ-BVT) và Thông tư số
+03/2023/Tr-BVT ngày 17 tháng 02 năm 2023 của Bộ trưởng Bộ Y tế hướng dẫn
+vị trí việc làm, định mức số lượng người làm việc, cơ cấu viên chức theo chức
+danh nghề nghiệp trong đơn vị sự nghiệp y tế công lập (sau đây gọi là Thông tư
+sỐ 03/2023/TT-BVT);
+b) Các bộ phận chuyên môn của cơ sở khám bệnh, chữa bệnh bố trí có
+giường bệnh điều trị Hồi sức tích cực (IC:U) hoặc giường bệnh sau hậu phẫu của
+các phẫu thuật loại đặc biệt đảp ứng yêu cầu về cơ sở vật chất, trang thiết bị,
+nhân lực quy định tại Quy chế Cấp cứu, Hồi sức tích cực và Chống độc ban

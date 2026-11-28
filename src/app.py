@@ -15,11 +15,11 @@ from pathlib import Path
 import yaml
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from src import auth, do_luong, luu_tru
+from src import auth, do_luong, luu_tru, van_ban
 from src import trich_rule as trich
 from src.luu_tru import TAI_KHOAN_TAM
 
@@ -112,7 +112,7 @@ async def _bat_dang_nhap(request: Request, call_next):
         return await call_next(request)
     tai_khoan = auth.doc_phien(request.cookies.get(auth.COOKIE))
     if tai_khoan is None:
-        if request.url.path in ("/", "/trich-rule"):
+        if request.url.path in ("/", "/trich-rule", "/van-ban"):
             return RedirectResponse("/dang-nhap", status_code=303)
         return JSONResponse({"detail": "Cần đăng nhập."}, status_code=401)
     request.state.tai_khoan = tai_khoan
@@ -484,9 +484,14 @@ def xoa_ca(request: Request, ca_id: str):
 
 @app.get("/danh-muc")
 def danh_muc():
-    """Gợi ý cho ô thêm chỉ định khi bác sĩ tự nhập; tra cứu BHYT thật vẫn do engine làm ở /check."""
-    return [{"ma": e.get("ma"), "ten": e["ten"], "bi_danh": e.get("bi_danh") or []}
-            for e in getattr(state["rules"], "danh_muc", None) or []]
+    """Gợi ý cho ô thêm chỉ định khi bác sĩ tự nhập, kèm thông tin chung cho nút ⓘ (trạng thái danh mục, căn cứ,
+    mục trong /van-ban). Tra cứu BHYT cho từng bệnh nhân vẫn do engine làm ở /check."""
+    rules = state["rules"]
+    dk = getattr(rules, "dieu_kien", None) or {}
+    return [{"ma": e.get("ma"), "ten": e["ten"], "bi_danh": e.get("bi_danh") or [],
+             **{k: e.get(k) for k in ("bhyt", "nguon", "diem_mo_ho", "can_cu")},
+             "muc_tra_cuu": [c["muc_tra_cuu"] for c in (dk.get(e.get("ma")) or {}).get("can_cu") or [] if c.get("muc_tra_cuu")]}
+            for e in getattr(rules, "danh_muc", None) or []]
 
 
 @app.get("/icd")
@@ -523,6 +528,12 @@ def _bao_cao_trich():
     """Báo cáo lưu sẵn của eval/trich_rule.py, mới nhất trước. Tên lấy từ thư mục, không bao giờ từ đầu vào người dùng."""
     return sorted((p for p in (ROOT / "eval" / "reports").glob("trich-rule-*.json") if BAO_CAO_TRICH.match(p.stem)),
                   reverse=True)
+
+
+@app.get("/van-ban", response_class=HTMLResponse)
+def trang_van_ban():
+    """Toàn văn TT 35/2016 hợp nhất (docs/13); mục "Vì sao?" và nút ⓘ ở màn chỉ định link tới /van-ban#<muc_tra_cuu>."""
+    return van_ban.trang()
 
 
 @app.get("/trich-rule")

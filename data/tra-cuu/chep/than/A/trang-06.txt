@@ -1,0 +1,20 @@
+=== TRANG 6 ===
+[THÂN]
+với giá của dịch vụ kỹ thuật khác quy định tại Cột 4 Danh mục 1 ban hành kèm theo Thông tư này.
+[^8]Ví dụ: Người bệnh thuộc đối tượng có mức hưởng 95% chi phí khám bệnh, chữa bệnh, được chỉ định thực hiện dịch vụ kỹ thuật “Chụp cắt lớp vi tính toàn thân” (không có thuốc cản quang), thực hiện như sau:
+Trường hợp chỉ định “Chụp đánh giá các giai đoạn của u hoặc đa chấn thương”, thanh toán theo giá của dịch vụ kỹ thuật “Chụp cắt lớp vi tính toàn thân”, có giá 6.606.000 đồng (không có thuốc cản quang), như sau:
+- Quỹ bảo hiểm y tế thanh toán: 6.606.000 đồng x 95% = 6.275.700 đồng.
+- Người bệnh thanh toán phần cùng chi trả: 6.606.000 đồng x 5% = 330.300 đồng.
+Trường hợp khác, thanh toán theo giá dịch vụ kỹ thuật “Chụp cắt lớp vi tính 1 - 32 dãy”, có giá 536.000 đồng (không có thuốc cản quang), như sau:
+- Quỹ bảo hiểm y tế thanh toán: 536.000 đồng x 95% = 509.200 đồng.
+- Người bệnh thanh toán phần cùng chi trả: 536.000 đồng x 5% = 26.800 đồng.
+- Chi phí chênh lệch là = 6.606.000 đồng – 536.000 đồng = 6.070.000 đồng, người bệnh không phải chi trả.
+4. Quỹ bảo hiểm y tế và người bệnh không thanh toán chi phí dịch vụ kỹ thuật y tế trong các trường hợp sau đây:
+a) Dịch vụ kỹ thuật y tế thuộc quy trình chuyên môn của một dịch vụ kỹ thuật y tế khác mà chi phí của dịch vụ kỹ thuật đó đã được tính trong cơ cấu giá của dịch vụ kỹ thuật y tế khác đó;
+b) Dịch vụ kỹ thuật y tế có kết quả được tính toán từ kết quả của dịch vụ kỹ thuật y tế khác hoặc có kết quả từ việc thực hiện dịch vụ kỹ thuật y tế khác.
+5. Dịch vụ kỹ thuật y tế thuộc kỹ thuật mới, phương pháp mới theo quy định tại khoản 1 và 2 Điều 69 Luật khám bệnh, chữa bệnh được quy định giá kể từ ngày Thông tư này có hiệu lực thì quỹ bảo hiểm y tế thanh toán khi dịch vụ kỹ thuật y tế này được Bộ trưởng Bộ Y tế quy định cụ thể điều kiện, tỷ lệ thanh toán.
+6. Quỹ bảo hiểm y tế tạm thời chưa thanh toán đối với dịch vụ kỹ thuật y tế quy định tại Danh mục 3 ban hành kèm theo Thông tư này.
+7.[^9] Một lượt khám bệnh, chữa bệnh được xác định là một lần khám ngoại trú hoặc một đợt điều trị (điều trị ngoại trú hoặc điều trị ban ngày hoặc điều trị nội trú). Số ngày của một lượt khám bệnh, chữa bệnh do người hành nghề quyết định dựa trên tình trạng bệnh của người bệnh.
+[CHÚ THÍCH]
+8 Nội dung này được sửa đổi, bổ sung theo quy định tại khoản 2 Điều 7 Thông tư số 50/2017/TT-BYT, có hiệu lực thi hành kể từ ngày 01 tháng 3 năm 2018.
+9 Khoản này được bổ sung theo quy định tại khoản 1 Điều 1 Thông tư số 39/2024/TT-BYT, có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025.

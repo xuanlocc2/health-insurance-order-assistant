@@ -1,0 +1,649 @@
+[
+ {
+  "dm": "dm1",
+  "stt39": 1,
+  "trang": [
+   1,
+   2
+  ],
+  "stt": 1,
+  "ten": "Lọc máu cấp cứu",
+  "hang": [
+   {
+    "dieu_kien": "Thực hiện đối với một trong các trường hợp sau:\na) Quá tải thể tích hoặc quá tải dịch không đáp ứng với điều trị nội khoa hoặc có vô niệu hoặc thiểu niệu hoặc bệnh nhân phù phổi cấp.\nb) Rối loạn điện giải nặng, bệnh nhân có một trong các trường hợp sau:\n- Tăng kali có rối loạn trên điện tâm đồ hoặc kali máu trên 6,5 mmol/l\n- Tăng natri máu trên 160 mmol/L hoặc giảm natri máu dưới 120 mmol/L nhưng không thể điều trị nội khoa do quá tải thể tích ngay thời điểm cấp cứu sau khi có kết luận của hội chẩn.\n- Tăng canxi máu trên 3,5 mmol/L không đáp ứng với sau 01 lần điều trị nội khoa.\nc) Hội chứng ure máu cao: nồng độ ure trong máu trên 30 mmol/l và/hoặc nồng độ Creatinine trong máu trên 800 µmol/L hoặc có nồng độ Ure và/hoặc Creatinin trong máu thấp hơn nhưng đã có các biểu hiện rối loạn tâm thần không lý giải được ở người bệnh suy thận; hoặc tràn dịch màng tim\nd) Toan chuyển hóa nặng (pH máu ≤ 7,2);\nđ) Ngộ độc rượu, ngộ độc thuốc hoặc ngộ độc glycol.\ne) Các trường hợp ngộ độc khác có chỉ định lọc máu cấp cứu sau khi hội chẩn.\ng) Các trường hợp bệnh thận mạn có chỉ định lọc máu nhưng chưa có đường vào mạch máu dài hạn hoặc đã có đường vào mạch máu dài hạn nhưng không sử dụng được.\nh) Nhiễm trùng huyết hoặc sốc nhiễm trùng có suy thận hoặc tổn thương thận cấp.\ni) Suy gan cấp có suy thận cấp.",
+    "ty_le": "- Trường hợp phải đặt catheter, thanh toán bằng giá của dịch vụ kỹ thuật “Thận nhân tạo cấp cứu”.\n- Trường hợp không phải đặt catheter (do sử dụng được AVF có sẵn), thanh toán bàng giá của dịch vụ kỹ thuật “Thận nhân tạo cấp cứu” trừ (-) đi 130.000 đồng (tương đương 1/4 (một phần tư) giá của catheter)."
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 2,
+  "trang": [
+   2,
+   3
+  ],
+  "stt": 2,
+  "ten": "Tắm điều trị bệnh nhân bỏng",
+  "hang": [
+   {
+    "dieu_kien": "Thanh toán 01 lần/đợt điều trị đối với Vết bỏng ô nhiễm; thanh toán tối đa 2 lần/tuần đối với Vết bỏng nhiễm khuẩn nặng trong các trường hợp:\n1. Trẻ em có tổng diện tích bỏng từ 10% diện tích cơ thể ở 02 vùng chi thể trở lên;\n2. Người lớn có tổng diện tích bỏng từ 20% diện tích cơ thể ở 03 vùng chi thể trở lên.\nVùng chi thể xác định theo phương pháp chẩn đoán diện tích bỏng của Lê Thế Trung.",
+    "ty_le": "- Thanh toán bằng giá DVKT “Tắm điều trị bệnh nhân bỏng” đối với tắm điều trị bệnh nhân bỏng không gây mê.\n- Thanh toán bằng giá DVKT “Tắm điều trị bệnh nhân trong hồi sức, cấp cứu bỏng” đối với tắm điều trị bệnh nhân bỏng có gây mê."
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 3,
+  "trang": [
+   3,
+   4
+  ],
+  "stt": 4,
+  "ten": "Chụp cắt lớp vi tính 64 dãy đến 128 dãy",
+  "hang": [
+   {
+    "dieu_kien": "1. Thực hiện đối với một trong các trường hợp sau:\na) Chụp hệ động/tĩnh mạch: não, cảnh, chủ ngực/bụng, phổi, phế quản, mạc treo, thận, chậu, vành;\nb) Chụp hệ mạch tạng;\nc) Chụp đánh giá tưới máu não, tạng;\nd) Chụp hệ động/tĩnh mạch chi;\nđ) Chụp tim và các mạch máu lớn để đánh giá các cấu trúc tim và các mạch máu lớn liên quan;\ne) Đánh giá giai đoạn, tái phát, di căn, đáp ứng điều trị ung thư, để chỉ định phẫu thuật, hóa trị, xạ trị, điều trị đích, miễn dịch;\ng) Mô phỏng lập kế hoạch xạ trị: U não (thân não và/hoặc tiểu não), Ung thư trực tràng, Ung thư tuyến tiền liệt, Ung thư cổ tử cung, Ung thư di căn cột sống;\nh) Chụp dựng hình 3D đường dẫn khí;\ni) Chụp ngực trên người bệnh suy hô hấp (thời gian nhịn thở được <10 giây); hoặc chụp ngực/bụng đối với trẻ em dưới 6 tuổi.\nk) Chụp vùng sọ - mặt cho bệnh lý dị tật sọ mặt bẩm sinh.\nl) Chụp xương đá.",
+    "ty_le": "Thanh toán bằng giá DVKT, trường hợp chụp từ hai vị trí trở lên thanh toán tối đa bằng giá DVKT “Chụp cắt lớp vi tính toàn thân”."
+   },
+   {
+    "dieu_kien": "2. Chụp toàn thân để đánh giá các giai đoạn của u hoặc đa chấn thương.\nTiêu chí xác định các trường hợp đa chấn thương là người bệnh có từ hai tổn thương nặng đồng thời trở lên theo các thang điểm đánh giá mức độ chấn thương, trong đó có ít nhất một tổn thương nặng ảnh hưởng đến hô hấp, tuần hoàn, thần kinh trung ương đe dọa đến tính mạng người bệnh.",
+    "ty_le": "Thanh toán bằng giá DVKT \"Chụp cắt lớp vi tính toàn thân\"."
+   },
+   {
+    "dieu_kien": "3. Trường hợp khác không thuộc quy định tại điểm 1, điểm 2 mục này.",
+    "ty_le": "Thanh toán bằng giá DVKT “Chụp cắt lớp vi tính từ 1-32 dãy”."
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 4,
+  "trang": [
+   4,
+   5,
+   6
+  ],
+  "stt": 5,
+  "ten": "Chụp cắt lớp vi tính từ 256 dãy trở lên",
+  "hang": [
+   {
+    "dieu_kien": "1. Thanh toán trong một số trường hợp sau:\na) Chụp hệ động mạch vành với nhịp tim trên 70 chu kỳ/phút (sau khi đã sử dụng thuốc giảm nhịp tim, hoặc trên người bệnh có chống chỉ định dùng thuốc làm giảm nhịp tim) hoặc có bất thường nhịp; bệnh lý tim mạch bẩm sinh ở trẻ em dưới 06 tuổi; bệnh lý tim mạch ở người từ đủ 70 tuổi trở lên.",
+    "ty_le": "Thanh toán bằng giá DVKT."
+   },
+   {
+    "dieu_kien": "2. Thực hiện đối với một trong các trường hợp sau:\na) Chụp hệ động/tĩnh mạch: não, cảnh, chủ ngực/bụng, phổi, phế quản, mạc treo, thận, chậu, vành;\nb) Chụp hệ mạch tạng;\nc) Chụp đánh giá tưới máu não, tạng;\nd) Chụp hệ động/tĩnh mạch chi;\nđ) Chụp tim và các mạch máu lớn để đánh giá các cấu trúc tim và các mạch máu lớn liên quan;\ne) Đánh giá giai đoạn, tái phát, di căn, đáp ứng điều trị ung thư, để chỉ định phẫu thuật, hóa trị, xạ trị, điều trị đích, miễn dịch;\ng) Mô phỏng lập kế hoạch xạ trị: U não (thân não và/hoặc tiểu não), Ung thư trực tràng, Ung thư tuyến tiền liệt, Ung thư cổ tử cung, Ung thư di căn cột sống;\nh) Chụp dựng hình 3D đường dẫn khí;\ni) Chụp ngực trên người bệnh suy hô hấp (thời gian nhịn thở được <10 giây); hoặc chụp ngược/bụng đối với trẻ em dưới 6 tuổi.\nk) Chụp vùng sọ - mặt cho bệnh lý dị tật sọ mặt bẩm sinh.\nl) Chụp xương đá.",
+    "ty_le": "Thanh toán bằng giá DVKT “Chụp cắt lớp vi tính 64-128 dãy”."
+   },
+   {
+    "dieu_kien": "3. Chụp toàn thân để đánh giá các giai đoạn của u hoặc đa chấn thương.\nTiêu chí xác định các trường hợp đa chấn thương là người bệnh có từ hai tổn thương nặng đồng thời trở lên theo các thang điểm đánh giá mức độ chấn thương, trong đó có ít nhất một tổn thương nặng ảnh hưởng đến hô hấp, tuần hoàn, thần kinh trung ương đe dọa đến tính mạng người bệnh.",
+    "ty_le": "Thanh toán bằng giá DVKT \"Chụp cắt lớp vi tính toàn thân\"."
+   },
+   {
+    "dieu_kien": "4. Trường hợp khác không thuộc quy định tại điểm 1, điểm 2, điểm 3 mục này.",
+    "ty_le": "Thanh toán bằng giá DVKT “Chụp cắt lớp vi tính 01-32 dãy”."
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 5,
+  "trang": [
+   6,
+   7
+  ],
+  "stt": 7,
+  "ten": "Chụp PET/CT",
+  "hang": [
+   {
+    "dieu_kien": "1. Chẩn đoán Ung thư\na) Nốt mờ đơn độc ở phổi đường kính ≥ 8 mm mà các phương pháp chẩn đoán thông thường khác không xác định được là tổn thương ác tính hay lành tính.\nb) Ung thư di căn không rõ u nguyên phát.",
+    "ty_le": "Thanh toán 01 lần bằng giá DVKTcho lần chẩn đoán đầu tiên"
+   },
+   {
+    "dieu_kien": "2. Đã được chẩn đoán xác định là ung thư, các phương pháp chẩn đoán khác không xác định được giai đoạn, tái phát, di căn hoặc đáp ứng điều trị đối với một trong các trường hợp:\na) Xác định giai đoạn trước điều trị: Ung thư vòm, hạ họng, thanh quản; Ung thư phổi không phải tế bào nhỏ; Ung thư thực quản; Ung thư biểu mô tuyến dạ dày; Ung thư đại trực tràng; Ung thư vú; Ung thư cổ tử cung; Lymphoma (U lympho ác tính Hodgkin hoặc không Hodgkin);\nb) Xác định tái phát/di căn: Ung thư vòm, hạ họng, thanh quản; Ung thư phổi không phải tế bào nhỏ; Ung thư thực quản; Ung thư đại trực tràng; Ung thư vú; Ung thư cổ tử cung; Ung thư buồng trứng (khi CA 125 tăng > 35U/ml); Lymphoma (U lympho ác tính Hodgkin hoặc không Hodgkin); Ung thư tuyến giáp (khi xạ hình 131I âm tính); Ung thư tuyến tiền liệt (khi PSA tăng > 4ng/ml); ung thư đường mật, Ung thư tinh hoàn; Ung thư khoang miệng, ung thư tế bào hắc tố, U nguyên bào thần kinh, Ung thư dạ dày.\nc) Đánh giá đáp ứng điều trị: Ung thư hạ họng, thanh quản; Ung thư vú; Ung thư cổ tử cung,",
+    "ty_le": "Thanh toán không quá 01 lần/12 tháng/01 người bệnh và bằng giá DVKT."
+   },
+   {
+    "dieu_kien": "3. Đã được chẩn đoán xác định là ung thư, các phương pháp chẩn đoán khác không đánh giá được đáp ứng điều trị đối với một trong các trường hợp: (1) Lymphoma (U lympho ác tínhHodgkin hoặc không Hodgkin); (2) Ung thư phổi không phải tế bào nhỏ; (3) Ung thư đại trực tràng; (4) Ung thư thực quản; (5) Ung thư vòm.",
+    "ty_le": "Thanh toán không quá 02 lần/12 tháng/01 người bệnh trong 12 tháng đầu tiên kể từ thời điểm được chẩn đoán xác định là ung thư và thanh toán bằng giá DVKT."
+   },
+   {
+    "dieu_kien": "4. Trường hợp lựa chọn sử dụng chụp PET/CT chỉ để mô phỏng xạ trị.",
+    "ty_le": "Thanh toán theo giá DVKT Xạ trị sử dụng CT mô phỏng."
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 6,
+  "trang": [
+   8
+  ],
+  "stt": 10,
+  "ten": "Các xét nghiệm chỉ điểm khối u bằng kỹ thuật miễn dịch phóng xạ hoặc hóa sinh.",
+  "hang": [
+   {
+    "dieu_kien": "a) Chẩn đoán ung thư di căn không rõ u nguyên phát: CA 125, CA 15-3, CA 19-9, CA 72-4, CEA.\nb) Chẩn đoán, theo dõi điều trị bệnh ung thư đối với một trong các xét nghiệm sau:\n- Định lượng CA 125: Buồng trứng;\n- Định lượng CA 15-3: Vú;\n- Định lượng CA 19-9: Tụy, đường mật,\n- Định lượng CA 72 - 4: Dạ dày;\n- Định lượng CEA: Ung thư biểu mô.\nc) Định lượng CA 19-9: theo dõi và chẩn đoán ung thư tái phát, di căn sau điều trị ung thư Đại trực tràng. Chẩn đoán phân biệt di căn phổi đối với Ung thư phổi không tế bào nhỏ.",
+    "ty_le": "- Thanh toán theo giá DVKT “Xét nghiệm chỉ điểm khối u bằng kỹ thuật hóa sinh”;"
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 7,
+  "trang": [
+   8,
+   9
+  ],
+  "stt": 11,
+  "ten": "Định lượng CRP/CRP hs [Máu]",
+  "hang": [
+   {
+    "dieu_kien": "Chẩn đoán, theo dõi một trong các trường hợp sau đây:\na) Nghi ngờ có ổ nhiễm trùng, có ít nhất 02 trong 04 tiêu chuẩn sau:\n- Nhiệt độ cơ thể < 36°c hoặc > 38°C;\n- Nhịp tim nhanh > 90 lần/phút;\n- Nhịp thở > 22 lần/phút hoặc PaCO2 <32 mmHg;\n- Bạch cầu máu >12G/L, hoặc < 4G/L hoặc > 10% bạch cầu non. Đối với trẻ em: Khi nghi ngờ có ô nhiễm trùng, có nhiệt độ cơ thể ≤ 36°C hoặc ≥ 38,3°C và có nhịp tim hoặc nhịp thở thay đổi quá giới hạn sinh lý theo tuổi.\nb) Nhiễm trùng sơ sinh;\nc) Bệnh mạch vành, nhồi máu cơ tim;\nd) Viêm da nhiễm độc, các bệnh tự miễn.",
+    "ty_le": "Thanh toán bằng giá DVKT"
+   }
+  ]
+ },
+ {
+  "dm": "dm1",
+  "stt39": 8,
+  "trang": [
+   9,
+   10
+  ],
+  "stt": 12,
+  "ten": "Định lượng Pro-calcitonin [Máu]",
+  "hang": [
+   {
+    "dieu_kien": "a) Chẩn đoán và theo dõi tình trạng nhiễm trùng nặng khi đáp ứng 01 trong 02 tiêu chuẩn sau đây:\n- Điểm suy đa tạng (SOFA) ≥ 2;\n- Nghi ngờ có ổ nhiễm trùng và có 2 trong 3 tiêu chuẩn: Nhịp thở ≥ 22 lần/phút; Huyết áp tâm thu ≤ 100 mmHg; Glasgow <15 điểm.\nb) Đối với trẻ em:\n- Chẩn đoán và theo dõi các trường hợp nhiễm trùng huyết;\n- Theo dõi và tiên lượng suy đa tạng khi có rối loạn chức năng từ 2 cơ quan trở lên.",
+    "ty_le": "Thanh toán bằng giá DVKT.\nKhi sử dụng xét nghiệm Procalcitonin để theo dõi tình trạng nhiễm trùng nặng và đáp ứng điều trị theo quy định tại khoản 1 Mục này:\n+ Thanh toán tối đa 01 lần/mỗi 24 giờ đối với người bệnh sốc nhiễm trùng;\n+ Thanh toán tối đa 01 lần/mỗi 48 giờ đối với người bệnh nhiễm trùng nặng;\n+ Không thanh toán đối với các trường hợp đã có bằng chứng chứng minh: hết dấu hiệu chỉ định và Procalcitonin ≤ 02 lần giá trị tham chiếu."
+   }
+  ]
+ },
+ {
+  "dm": "dm2",
+  "stt39": 1,
+  "trang": [
+   11
+  ],
+  "stt": 1,
+  "ten": "Thăm dò huyết động theo phương pháp PiCCO",
+  "dieu_kien": "Bệnh nhân có tình trạng sốc, không đáp ứng với truyền dịch."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 2,
+  "trang": [
+   11
+  ],
+  "stt": 2,
+  "ten": "Hạ thân nhiệt chỉ huy",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Bệnh nhân sau cấp cứu ngừng tuần hoàn thành công, có tái lập tuần hoàn, còn hôn mê, nhưng còn phản xạ đồng tử với ánh sáng.\nb) Bệnh nhân tăng thân nhiệt ác tính không đáp ứng điều trị nội khoa.\nc) Bệnh não thiếu oxy - thiếu máu cục bộ"
+ },
+ {
+  "dm": "dm2",
+  "stt39": 3,
+  "trang": [
+   11
+  ],
+  "stt": 3,
+  "ten": "Lọc máu hấp phụ bằng quả lọc resin",
+  "dieu_kien": "Thực hiện đối với một trong các trường hợp sau:\na) Ngộ độc: Paraquat, theophyllin, Carmabazepin, Diquat hoặc thuốc chống trầm cảm ba vòng;\nb) Ngộ độc: Valproic acid, disopyramide, meprobamate, phenytoin, phenobarbital, nấm độc, mật cá, nọc ong, nọc rắn hoặc bọ cạp mà các phương pháp điều trị khác không đáp ứng.\nc) Các loại ngộ độc nặng, chỉ định khi điều trị nội khoa thất bại hoặc nguy cơ điều trị kéo dài và có biến chứng: Benzodiazepam, phenyltoin, phenergan, chlopromazin, perphenazin, imipramin, chlomipramin, Vancomycin, Digoxin."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 4,
+  "trang": [
+   11,
+   12
+  ],
+  "stt": 4,
+  "ten": "Thẩm tách siêu lọc máu (Hemodiafiltration offline: HDF ON - LINE)",
+  "dieu_kien": "Thực hiện đối với một trong các trường hợp sau:\na) Người bệnh lọc máu chu kỳ: tối đa 1 lần/1 tháng;\nb) Cường cận giáp thứ phát: PTH cao gấp 3 lần hoặc Phosphatase kiềm tăng cao gấp 8 lần hoặc Canxi tăng cao hoặc phospho tăng cao không đáp ứng với điều trị thông thường;\nc) Hội chứng Amyloidosis có biến chứng."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 5,
+  "trang": [
+   12
+  ],
+  "stt": 6,
+  "ten": "Đặt nội khí quản có cửa hút trên bóng chèn",
+  "dieu_kien": "Người bệnh tiên lượng thở máy trên 48 giờ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 6,
+  "trang": [
+   12
+  ],
+  "stt": 8,
+  "ten": "Điện não đồ video",
+  "dieu_kien": "Thực hiện đối với một trong các trường hợp sau:\na) Người bệnh có cơn động kinh lần đầu hoặc đã được chẩn đoán động kinh nhưng kết quả điện não đồ không rõ ràng hoặc người bệnh động kinh kháng thuốc.\nb) Người bệnh nghi ngờ động kinh do có cơn co giật hoặc cơn rối loạn tâm thần hoặc cơn rối loạn thần kinh thực vật hoặc cơn mất ý thức mà điện não đồ thường quy không phát hiện sóng dạng động kinh.\nc) Động kinh khó chẩn đoán ổ phát sinh cơn động kinh hoặc chuẩn bị cho phẫu thuật điều trị động kinh."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 7,
+  "trang": [
+   12
+  ],
+  "stt": 9,
+  "ten": "Đo đa ký hô hấp",
+  "dieu_kien": "Để chẩn đoán hội chứng ngừng thở khi ngủ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 8,
+  "trang": [
+   12
+  ],
+  "stt": 10,
+  "ten": "Đặt nội khí quản 2 nòng",
+  "dieu_kien": "a) Người bệnh bị ho máu hoặc nghi ngờ ho máu từ một bên phổi.\nb) Người bệnh chỉ định phẫu thuật vùng lồng ngực\nc) Người bệnh chỉ định rửa phổi toàn bộ; nội soi màng phổi."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 9,
+  "trang": [
+   12,
+   13
+  ],
+  "stt": 16,
+  "ten": "Tắm điều trị người bệnh trong hồi sức, cấp cứu bỏng",
+  "dieu_kien": "1. Trẻ em có tổng diện tích bỏng từ 10% diện tích cơ thể ở 02 vùng chi thể trở lên; Người lớn có tổng diện tích bỏng từ 20% diện tích cơ thể ở 03 vùng chi thể trở lên. Vùng chi thể xác định theo phương pháp chẩn đoán diện tích bỏng của Lê Thế Trung.\n2. Vết bỏng ô nhiễm thanh toán 01 lần/đợt điều trị; vết bỏng nhiễm khuẩn nặng thanh toán tối đa 2 lần/tuần."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 10,
+  "trang": [
+   13
+  ],
+  "stt": 18,
+  "ten": "Các dịch vụ kỹ thuật phục hồi chức năng",
+  "dieu_kien": "Tổng số dịch vụ kỹ thuật phục hồi chức năng thanh toán tối đa không quá 06 dịch vụ kỹ thuật /ngày, trong đó:\na) Các kỹ thuật vật lý trị liệu thanh toán tối đa 04 kỹ thuật/ngày.\nb) Các kỹ thuật khác thanh toán tối đa 03 kỹ thuật/ngày."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 11,
+  "trang": [
+   13
+  ],
+  "stt": 21,
+  "ten": "Kỹ thuật sử dụng áo nẹp chỉnh hình cột sống ngực- thắt lưng TLSO (điều trị cong vẹo cột sống)",
+  "dieu_kien": "Thanh toán 01 lần cho một đợt điều trị, mỗi đợt cách nhau tối thiểu 3 tháng đối với người dưới 18 tuổi và 6 tháng đối với người từ đủ 18 tuổi trở lên."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 12,
+  "trang": [
+   13
+  ],
+  "stt": 22,
+  "ten": "Kỹ thuật sử dụng áo nẹp chỉnh hình cột sống thắt lưng LSO (điều trị cong vẹo cột sống)",
+  "dieu_kien": "Thanh toán 01 lần cho một đợt điều trị, mỗi đợt cách nhau tối thiểu 3 tháng đối với người dưới 18 tuổi và 6 tháng đối với người từ đủ 18 tuổi trở lên."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 13,
+  "trang": [
+   13
+  ],
+  "stt": 26,
+  "ten": "Tập tri giác và nhận thức",
+  "dieu_kien": "a) Đối với người từ đủ 6 tuổi trở lên: thanh toán tối đa 10 lần/ lượt khám bệnh, chữa bệnh.\nb) Đối với trẻ em dưới 6 tuổi: thanh toán tối đa 15 lần/ lượt khám bệnh, chữa bệnh."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 14,
+  "trang": [
+   14
+  ],
+  "stt": 27,
+  "ten": "Tập các chức năng sinh hoạt hằng ngày ADL với các dụng cụ trợ giúp thích nghi",
+  "dieu_kien": "Thanh toán tối đa 10 lần/đợt điều trị và thanh toán tối đa không quá 02 dịch vụ kỹ thuật/ngày."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 15,
+  "trang": [
+   14
+  ],
+  "stt": 38,
+  "ten": "Tập mạnh cơ đáy chậu (cơ sàn chậu, Pelvis floor)",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Sa sinh dục độ 1-2;\nb) Rỉ tiểu sau phẫu thuật u xơ tiền liệt tuyến, sau phẫu thuật vùng tiểu khung, sau xạ trị;\nc) Rỉ tiểu do bệnh lý đái tháo đường, hội chứng đuôi ngựa;\nd) Tiểu tiện không tự chủ đối với phụ nữ.\nđ) Đại tiện không tự chủ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 16,
+  "trang": [
+   14
+  ],
+  "stt": 39,
+  "ten": "Tập nuốt",
+  "dieu_kien": "Thanh toán đối với người bệnh có rối loạn nuốt cho một lượt khám bệnh, chữa bệnh: tối đa không quá 05 lần cho một lượt khám bệnh, chữa bệnh"
+ },
+ {
+  "dm": "dm2",
+  "stt39": 17,
+  "trang": [
+   14
+  ],
+  "stt": 42,
+  "ten": "Tiêm Botulinum toxine vào điểm vận động để điều trị co cứng cơ",
+  "dieu_kien": "Chỉ định trong co cứng khu trú các cơ chi do một trong các nguyên nhân sau:\na) Tai biến mạch máu não;\nb) Xơ cứng rải rác;\nc) Chấn thương sọ não;\nd) Tổn thương tủy sống: Chấn thương tủy sống, Viêm tủy, Xơ cột bên teo cơ hoặc u tủy;\nđ) Bại não;\ne) Viêm não.\ng) Điều trị co giật mi mắt."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 18,
+  "trang": [
+   15
+  ],
+  "stt": 45,
+  "ten": "Các DVKT châm, cứu",
+  "dieu_kien": "Thanh toán theo phương pháp, không thanh toán theo vị trí, vùng, bộ phận cơ thể.\nTrường hợp trong một đợt điều trị có chỉ định điều trị nhiều bệnh khác nhau thì thanh toán theo phương pháp điều trị cho từng bệnh."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 19,
+  "trang": [
+   15
+  ],
+  "stt": 47,
+  "ten": "Siêu âm tim cản âm",
+  "dieu_kien": "Thanh toán đối với một trong các trường hợp sau:\na) Phát hiện luồng thông trong tim đối với người bệnh tắc mạch não, vành, thận, lách, mạc treo, chi hoặc áp lực động mạch phổi cao.\nb) Nghi ngờ có những luồng thông bất thường của tim nhưng không xác định được bằng siêu âm tim và đã loại trừ nguyên nhân gây tắc mạch khác."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 20,
+  "trang": [
+   15
+  ],
+  "stt": 48,
+  "ten": "Siêu âm tim qua thực quản",
+  "dieu_kien": "Áp dụng đối với một trong các trường hợp:\na) Phẫu thuật hoặc can thiệp tim mạch;\nb) Các khối u, huyết khối trong tim;\nc) Nghi ngờ phình tách động mạch chủ;\nd) Các bệnh tim bẩm sinh;\nđ) Bệnh nhân có van tim nhân tạo hoặc đánh giá cơ chế tổn thương van tim khi siêu âm qua thành ngực chưa xác định rõ các tổn thương.\ne) Theo dõi trong mổ tim, hồi sức."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 21,
+  "trang": [
+   15
+  ],
+  "stt": 49,
+  "ten": "Siêu âm tim 4D",
+  "dieu_kien": "Để thực hiện các phẫu thuật hoặc can thiệp tim mạch."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 22,
+  "trang": [
+   15,
+   16
+  ],
+  "stt": 51,
+  "ten": "Các dịch vụ kỹ thuật: Siêu âm trong lòng mạch hoặc Đo dự trữ lưu lượngđộng mạch vành FFR/Siêu âm trong lòng mạch vành (iVUS)/Đo phân suất dự trữ lưu lượng vành (FFR)/ Siêu âm nội mạch",
+  "dieu_kien": "Có thực hiện can thiệp tim mạch."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 23,
+  "trang": [
+   16
+  ],
+  "stt": 52,
+  "ten": "Siêu âm doppler mạch máu",
+  "dieu_kien": "Thanh toán 01 lần không phân biệt bên phải hoặc trái đối với hệ thống mạch máu đối xứng."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 24,
+  "trang": [
+   16
+  ],
+  "stt": 53,
+  "ten": "Chụp cắt lớp vi tính động mạch vành",
+  "dieu_kien": "a) Nghi ngờ có bệnh lý mạch vành khi có các kết quả xét nghiệm khác như thử nghiệm gắng sức hoặc siêu âm tim.\nb) Xác định các trường hợp đau ngực không điển hình ở người bệnh sau phẫu thuật làm cầu nối mạch vành hoặc có đặt stent.\nc) Các trường hợp đánh giá những bất thường về giải phẫu động mạch vành.\nd) Các trường hợp hội chứng vành cấp cần phân biệt với nguyên nhân khác."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 25,
+  "trang": [
+   16
+  ],
+  "stt": 54,
+  "ten": "Chụp và nút mạch điều trị chảy máu mũi số hóa xóa nền",
+  "dieu_kien": "a) Chảy máu mũi do dị dạng mạch: giả phình mạch, thông động tĩnh mạch, chảy máu mũi không kiểm soát được bằng các phương pháp khác.\nb) U vòm họng gây chảy máu mũi không đáp ứng với các điều trị khác."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 26,
+  "trang": [
+   16,
+   17
+  ],
+  "stt": 57,
+  "ten": "Điều trị tiêm trực tiếp qua da số hóa xóa nền",
+  "dieu_kien": "Dị dạng tĩnh mạch, dị dạng bạch mạch, dị dạng động - tĩnh mạch nhỏ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 27,
+  "trang": [
+   17
+  ],
+  "stt": 58,
+  "ten": "Điều trị bơm tắc mạch trực tiếp qua da số hóa xóa nền",
+  "dieu_kien": "Dị dạng tĩnh mạch, dị dạng động - tĩnh mạch, u máu."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 28,
+  "trang": [
+   17
+  ],
+  "stt": 59,
+  "ten": "Chụp cộng hưởng từ tim đánh giá các bệnh lý tim bẩm sinh có tiêm thuốc tương phản",
+  "dieu_kien": "Bệnh lý tim bẩm sinh từ 2 thương tổn trở lên"
+ },
+ {
+  "dm": "dm2",
+  "stt39": 29,
+  "trang": [
+   17
+  ],
+  "stt": 60,
+  "ten": "Chụp cộng hưởng từ tim đánh giá các bệnh lý tim bẩm sinh",
+  "dieu_kien": "Bệnh tim bẩm sinh: đánh giá các bất thường giải phẫu, luồng thông khi các thăm dò thông thường không đủ kết luận."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 30,
+  "trang": [
+   17
+  ],
+  "stt": 62,
+  "ten": "Chụp cộng hưởng từ gan với chất tương phản đặc hiệu mô",
+  "dieu_kien": "Khi đã được chụp cộng hưởng từ gan bằng chất tương phản thông thường nhưng không xác định được bản chất khối u."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 31,
+  "trang": [
+   17
+  ],
+  "stt": 64,
+  "ten": "Chụp cộng hưởng từ động mạch vành",
+  "dieu_kien": "a) Bệnh lý mạch vành: Phình mạch vành trong bệnh Kawasaki …;\nb) Trong các bệnh tim bẩm sinh, cần đánh giá trước phẫu thuật.\nc) Đánh giá bất thường giải phẫu động mạch vành."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 32,
+  "trang": [
+   18
+  ],
+  "stt": 66,
+  "ten": "Chụp động mạch vành",
+  "dieu_kien": "a) Nhồi máu cơ tim cấp có ST chênh lên;\nb) Đau thắt ngực không ổn định;\nc) Nhồi máu cơ tim không có ST chênh lên;\nd)Đau thắt ngực ổn định nhưng điều trị nội khoa tối ưu không khống chế được triệu chứng;\nđ) Sau cấp cứu ngừng tuần hoàn;\ne) Đau ngực tái phát sau can thiệp động mạch vành hoặc sau phẫu thuật làm cầu nối;\ng) Suy tim không rõ nguyên nhân;\nh) Người bệnh có rối loạn nhịp nguy hiểm;\ni) Người bệnh có chỉ định phẫu thuật tim, mạch máu lớn, tuổi > 45 đối với nam hoặc > 50 đối với nữ; Người bệnh có chỉ định ghép tạng;\nk) Các dị tật bẩm sinh, mắc phải về hệ mạch vành.\nl) Chụp động mạch vành kiểm tra những bất thường động mạch vành được phát hiện trên chụp cắt lớp vi tính đa dãy động mạch vành."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 33,
+  "trang": [
+   18
+  ],
+  "stt": 69,
+  "ten": "Định lượng CD25 (IL-2R) hòa tan trong huyết thanh bằng kỹ thuật ELISA",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Để chẩn đoán và đánh giá điều trị Hội chứng thực bào tế bào máu\nb) Tăng hoạt tính lympho T;\nc) Sau ghép tế bào gốc tạo máu."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 34,
+  "trang": [
+   18,
+   19
+  ],
+  "stt": 72,
+  "ten": "Định type HLA cho 1 locus (Locus A, hoặc Locus B, hoặc Locus C, hoặc Locus DR, hoặc Locus DQ) bằng kỹ thuật PCR-SSP",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Người bệnh có chỉ định ghép tế bào gốc tạo máu đồng loài hoặc điều trị theo hướng ghép tế bào gốc tạo máu đồng loài hoặc có chỉ định ghép tạng.\nb) Đơn vị tế bào gốc hoặc tạng ghép cho người bệnh."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 35,
+  "trang": [
+   19
+  ],
+  "stt": 76,
+  "ten": "Nuôi cấy cụm tế bào gốc (colony forming culture)",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Ghép tế bào gốc tự thân.\nb) Đánh giá khả năng sinh máu của tế bào gốc tủy xương trong các trường hợp suy tủy xương, Bệnh bạch cầu mạn dòng tủy."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 36,
+  "trang": [
+   19
+  ],
+  "stt": 79,
+  "ten": "Phát hiện kháng thể kháng tiểu cầu bằng kỹ thuật Flow- cytometry",
+  "dieu_kien": "Thanh toán đối với các trường hợp sau:\na) Người bệnh có chỉ định ghép tế bào gốc hoặc ghép tạng.\nb) Trong các trường hợp nghi ngờ có kháng thể kháng tiểu cầu sau:\n- Theo dõi ở một số bệnh có truyền tiểu cầu nhiều lần: Xuất huyết giảm tiểu cầu, Suy tủy xương, Bệnh hệ thống, Lupus, giảm sinh tủy, sau hóa trị liệu hoặc sau ghép tế bào gốc tạo máu.\n- Các bệnh tự miễn.\n- Các trường hợp truyền tiểu cầu không hiệu lực.\nc) Đơn vị tế bào gốc hoặc tạng sử dụng để ghép cho người bệnh."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 37,
+  "trang": [
+   19,
+   20
+  ],
+  "stt": 80,
+  "ten": "Xét nghiệm xác định kháng thể kháng tiểu cầu trực tiếp",
+  "dieu_kien": "a) Người bệnh có chỉ định ghép tế bào gốc hoặc ghép tạng.\nb) Trong các trường hợp nghi ngờ có kháng thể kháng tiểu cầu:\n- Theo dõi ở một số bệnh có truyền tiểu cầu nhiều lần: Xuất huyết giảm tiểu cầu, Suy tủy xương, Bệnh hệ thống, Lupus, giảm sinh tủy, sau hóa trị liệu hoặc sau ghép tế bào gốc tạo máu.\n- Các bệnh tự miễn.\nc) Các trường hợp truyền tiểu cầu không hiệu lực."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 38,
+  "trang": [
+   20
+  ],
+  "stt": 84,
+  "ten": "Định lượng HbA1c [Máu] để xác định phác đồ điều trị hoặc để đánh giá kết quả điều trị bệnh đái tháo đường",
+  "dieu_kien": "a) Thanh toán cho xét nghiệm định lượng HbA1c trong máu đối với trường hợp đã được chẩn đoán xác định đái tháo đường để xác định phác đồ điều trị nếu chưa thực hiện xét nghiệm HbA1c trong vòng 90 ± 3 (chín mươi cộng trừ 3) ngày.\nb) Thanh toán cho xét nghiệm từ lần thứ 2 trở đi để đánh giá kết quả điều trị bệnh đái tháo đường tối thiểu sau mỗi 90 ± 3 (chín mươi cộng trừ 3) ngày.\nc) Trường hợp đái tháo đường thai kỳ có điều trị bằng insulin, thực hiện xét nghiệm HbA1C mỗi 30 ngày 01 lần."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 39,
+  "trang": [
+   20
+  ],
+  "stt": 87,
+  "ten": "HBV đo tải lượng Real-time PCR; HBV đo tải lượng hệ thống tự động",
+  "dieu_kien": "Thực hiện để điều trị viêm gan vi rút B trong các trường hợp:\n- Xét nghiệm lần đầu.\n- Người bệnh được điều trị thì thanh toán xét nghiệm lần đầu và những lần xét nghiệm tiếp theo ở tuần điều trị thứ 12, 24 và 48, sau đó thực hiện mỗi 24 - 48 tuần hoặc khi ALT tăng không rõ nguyên nhân để đánh giá đáp ứng điều trị và khả năng tái phát HBV hoặc khi người bệnh không tuân thủ điều trị với cùng 01 phương pháp xét nghiệm.\nKhông thanh toán đồng thời 02 phương pháp xét nghiệm cho 01 người bệnh trong cùng 01 đợt điều trị."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 40,
+  "trang": [
+   20,
+   21
+  ],
+  "stt": 88,
+  "ten": "HCV đo tải lượng Real-time PCR; HCV đo tải lượng hệ thống tự động",
+  "dieu_kien": "Thực hiện để điều trị viêm ban vi rút C trong các trường hợp:\n- Xét nghiệm lần đầu.\n- Người bệnh được điều trị thì thanh toán xét nghiệm lần đầu và xét nghiệm tại tuần thứ 12 sau khi kết thúc điều trị đối với cùng 01 phương pháp xét nghiệm.\nKhông thanh toán đồng thời 02 phương pháp xét nghiệm cho 01 người bệnh trong cùng 01 đợt điều trị."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 41,
+  "trang": [
+   21
+  ],
+  "stt": 96,
+  "ten": "Xét nghiệm đột biến gen Her 2",
+  "dieu_kien": "Chẩn đoán đột biến gen trong điều trị ung thư vú hoặc ung thư dạ dày hoặc ung thư phổi không tế bào nhỏ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 42,
+  "trang": [
+   21
+  ],
+  "stt": 97,
+  "ten": "Xét nghiệm đột biến gen BRAF",
+  "dieu_kien": "Chẩn đoán đột biến gen trong điều trị ung thư đại trực tràng hoặc ung thư tuyến giáp."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 43,
+  "trang": [
+   21
+  ],
+  "stt": 98,
+  "ten": "Xét nghiệm đột biến gen EGFR",
+  "dieu_kien": "Chẩn đoán đột biến gen EGFR trong điều trị ung thư phổi không tế bào nhỏ."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 44,
+  "trang": [
+   21
+  ],
+  "stt": 99,
+  "ten": "Xét nghiệm đột biến gen KRAS",
+  "dieu_kien": "Chẩn đoán đột biến gen trong điều trị ung thư đại trực tràng."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 45,
+  "trang": [
+   21
+  ],
+  "stt": 100,
+  "ten": "Định lượng SCC (Squamous cell carcinoma antigen)[Máu]",
+  "dieu_kien": "Theo dõi đáp ứng điều trị, phát hiện tái phát, di căn xa trong ung thư biểu mô tế bào vảy (ung thư phổi, ung thư cổ tử cung, Ung thư vòm mũi họng, ung thư thanh quản - hạ họng, ung thư khoang miệng, ung thư xoang mặt, ung thư thực quản, ung thư âm hộ, ung thư dương vật, ung thư da)."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 46,
+  "trang": [
+   21
+  ],
+  "stt": 101,
+  "ten": "Các xét nghiệm giải phẫu bệnh",
+  "dieu_kien": "Đơn vị tính là mẫu bệnh phẩm cho 01 cơ quan hoặc tổ chức hoặc vị trí hoặc bộ phận cơ thể hoặc nhóm hạch, không tính theo block."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 47,
+  "trang": [
+   21
+  ],
+  "stt": 104,
+  "ten": "Lập trình máy tạo nhịp tim",
+  "dieu_kien": "Không thanh toán thêm dịch vụ kỹ thuật Điện tâm đồ trong cùng thời điểm lập trình máy tạo nhịp tim."
+ },
+ {
+  "dm": "dm2",
+  "stt39": 48,
+  "trang": [
+   22
+  ],
+  "stt": 109,
+  "ten": "Siêu âm Doppler tim",
+  "dieu_kien": "Không thanh toán khi thực hiện dịch vụ kỹ thuật Siêu âm tim có cản âm khi chỉ định thực hiện cùng một thời điểm."
+ }
+]

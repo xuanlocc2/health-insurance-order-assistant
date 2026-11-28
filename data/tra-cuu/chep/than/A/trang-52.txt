@@ -1,0 +1,23 @@
+=== TRANG 52 ===
+[THÂN]
+DANH MỤC 3
+DỊCH VỤ KỸ THUẬT Y TẾ TẠM THỜI QUỸ BẢO HIỂM Y TẾ CHƯA THANH TOÁN
+(Ban hành kèm theo Thông tư số 35/2016/TT-BYT ngày 28 tháng 9 năm 2016 của Bộ trưởng Bộ Y tế)
+STT | DVKT/Nhóm DVKT
+1 | HIV genotype giải trình tự gene
+2 | HBV genotype giải trình tự gene
+3 | Điều trị bằng bùn
+4 | Điều trị bằng nước khoáng
+5 | Luyện tập dưỡng sinh
+6 | ANA 17 profile test
+7 | Helicobacter pylori giải trình tự gene
+8 | Chlamydia giải trình tự gene
+9 | Neisseria gonorrhoeae kháng thuốc giải trình tự gene
+10 | Vibrio cholerae giải trình tự gene
+11 | Vi khuẩn kháng thuốc giải trình tự gene
+12 | Rubella virus giải trình tự gene
+13 | Influenza virus A, B giải trình tự gene
+14 | HPV genotype giải trình tự gene
+15 | Enterovirus genotype giải trình tự gene
+16 | EV71 genotype giải trình tự gene
+[CHÚ THÍCH]

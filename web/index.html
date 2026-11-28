@@ -58,7 +58,7 @@ header .wrap{display:flex;align-items:center;justify-content:flex-end;gap:12px;p
 .tkhoan b{color:var(--blue-d)}
 .tkhoan button{border:1px solid #ccc;border-radius:2px;background:#fff;padding:3px 9px;font-size:var(--fs-sm);cursor:pointer}
 /* buổi đo Before/After */
-body.dang-do .hctl,body.dang-do .x,body.dang-do [data-xnthem],body.dang-do #icdin{display:none}
+body.dang-do .hctl,body.dang-do .x,body.dang-do [data-xnthem],body.dang-do #icdin,body.dang-do .ttb{display:none}
 body.dang-do #view :disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);background:#fafafa}
 .dobar{display:flex;gap:4px 12px;flex-wrap:wrap;margin:6px 0;padding:7px 10px;border-radius:2px;font-size:var(--fs);background:var(--cc-bg);color:var(--cc)}
 .dobar.tu_tra{background:var(--tag-bg);color:var(--tag)}
@@ -189,6 +189,10 @@ td{padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top;font-size:var
 .sugg div{display:flex;gap:10px;padding:5px 8px;cursor:pointer}
 .sugg div.on{background:#e8f1fb}
 .sugg .ma{flex:none;min-width:90px;font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-top:1px}
+/* nút ⓘ (thông tin chung của dịch vụ) ở danh sách gợi ý và danh sách tích chọn: nhỏ, không lấn chữ */
+.ttb{flex:none;margin-left:auto;align-self:center;width:14px;height:14px;padding:0;border:1px solid #aaa;border-radius:50%;background:#fff;color:#888;font:italic 700 9px/12px Georgia,"Times New Roman",serif;text-align:center}
+.ttb:hover,.ttb:focus-visible{border-color:var(--link);color:var(--link)}
+.ttc{padding:5px 0;border-top:1px solid #eee}
 .gdp{position:fixed;z-index:30;width:min(460px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #ccc;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:var(--fs-sm)}
 .gdp .gdh{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
 .gdi{padding:6px 0;border-top:1px solid #eee} .gdi.hl{background:var(--tag-bg);margin:0 -12px;padding:6px 12px}
@@ -254,6 +258,7 @@ input.sai,.pf input.sai{border-color:var(--no);background:var(--no-bg)}
   <div class="muted">Ca được lưu lại và tự lưu mỗi lần sửa.</div>
   <div class="dlg-btn"><button value="huy" formnovalidate>Hủy</button><button value="ok">Tạo ca</button></div>
 </form></dialog>
+<div class="gdp" id="ttp" role="dialog" aria-label="Thông tin dịch vụ" hidden></div>
 <div class="gdp" id="gdp" role="dialog" aria-label="Giả định" hidden></div>
 <div class="tbao" id="tbao" role="alert" hidden></div>
 <script>
@@ -395,6 +400,24 @@ function canCu(x){ if(typeof x==="string") return {t:x,v:""};
     v:[x.van_ban,x.phu_luc,x.stt!=null?"STT "+x.stt:"",x.ma_ky_thuat?"mã kỹ thuật "+x.ma_ky_thuat:"",x.trang!=null?"tr. "+x.trang:""].filter(Boolean).join(", ")}; }
 // ảnh cắt đúng dòng trong PDF gốc (data/van-ban/cat_anh_can_cu.py); bấm để xem cỡ thật
 const anhCc=x=>(x&&x.anh||[]).length?`<div class="anh">${x.anh.map(a=>`<a href="/can-cu/${encodeURIComponent(a)}" target="_blank" rel="noopener"><img src="/can-cu/${encodeURIComponent(a)}" alt="Dòng quy định trong văn bản gốc" loading="lazy"></a>`).join("")}<small>Ảnh chụp dòng này trong văn bản gốc. Bấm để xem cỡ thật.</small></div>`:"";
+// link ra văn bản: PDF trong data/van-ban/ → cùng file trên chinhphu.vn (đã so SHA-256 nên số trang trùng); mục trên trang /van-ban
+const PDF_GOC={"data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-23-2024-TT-BYT_phu-luc-01_danh-muc-ky-thuat.pdf":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/10/23-byt-kem.pdf",
+  "data/van-ban/01-dvkt-va-co-so-phap-ly/2024_TT-39-2024-TT-BYT_phu-luc-danh-muc-1-2_dieu-kien-thanh-toan.pdf":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/39-byt-kem.pdf"};
+const lkPdf=x=>{ const u=x&&PDF_GOC[x.file], n=x&&[].concat(x.trang)[0]; return u&&n!=null?` · <a href="${u}#page=${+n}" target="_blank" rel="noopener">PDF gốc tr. ${+n} ↗</a>`:""; };
+const lkVb=m=>m?` · <a href="/van-ban#${encodeURIComponent(m)}" target="_blank" rel="noopener">Đọc văn bản ↗</a>`:"";
+// nút ⓘ: thông tin chung của dịch vụ (trạng thái danh mục, căn cứ, link văn bản), không phải kết quả cho bệnh nhân
+const ttBtn=(e,sugg)=>`<button type="button" class="ttb" data-ti="${dm.indexOf(e)}" ${sugg?'tabindex="-1" ':""}title="Thông tin BHYT và văn bản" aria-label="Thông tin BHYT: ${esc(e.ten)}">i</button>`;
+const TT_BHYT={co:"Có trong danh mục BHYT",dieu_kien:"Có trong danh mục BHYT, kèm điều kiện thanh toán riêng",
+  xac_minh:"Có trong danh mục kỹ thuật nhưng chưa tìm thấy giá BHYT tương ứng, cần kiểm tra với bảng giá của viện",khong_thay:"Không tìm thấy trong danh mục kỹ thuật đã tra"};
+function openTt(btn,en){ const p=$("ttp"), gd=en.nguon==="tu_dung"&&en.diem_mo_ho?[en.diem_mo_ho]:null;
+  p.innerHTML=`<div class="gdh"><b>${mt(en.ma,en.ten)}</b><button class="close" data-ttx aria-label="Đóng">✖</button></div>
+    <div><span class="muted">Danh mục:</span> ${esc(TT_BHYT[en.bhyt]||"Chưa tra")}${sao(gd)}</div>
+    ${(en.muc_tra_cuu||[]).map(m=>`<div><span class="muted">Điều kiện thanh toán:</span> TT 35/2016/TT-BYT (hợp nhất), ${esc(m.replace(/^dm(\d)-(\d+)$/,"Danh mục $1, mục $2"))}${lkVb(m)}</div>`).join("")}
+    ${(en.can_cu||[]).map(x=>{const y=canCu(x);return `<div class="ttc">${esc(y.t)}<div class="muted">${esc(y.v)}${lkPdf(x)}</div></div>`}).join("")}
+    <div class="muted" style="margin-top:6px">Thông tin chung của dịch vụ, chưa phải kết quả kiểm tra cho bệnh nhân này.</div>`;
+  p.hidden=false; p._btn=btn;
+  const r=btn.getBoundingClientRect(), w=p.offsetWidth;
+  Object.assign(p.style,{left:Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px",top:Math.max(8,Math.min(r.bottom+6,innerHeight-p.offsetHeight-8))+"px"}); }
 
 function theTT(c){ const the=c.benh_nhan.the; if(!the||!the.han_den) return '<span class="badge s-rv">Chưa có thông tin thẻ</span>';
   const conHan=the.han_den>=(c.ngay_kham||""); return `<span class="badge ${conHan?"s-ok":"s-no"}">${conHan?"Còn hạn":"Hết hạn"} đến ${esc(fmtNgay(the.han_den))}</span>`; }
@@ -467,7 +490,7 @@ function trangPK(c){ const bn=c.benh_nhan, the=bn.the, sh=c.sinh_hieu;
 function trang1(){
   const nh=NHOM.map(([k,ten])=>{ const mo=nhomMo.has(k), ds=dm.map((e,j)=>[e,j]).filter(([e])=>nhomOf(e)===k);
     return `<div class="sec corner"><div class="sech ${mo?"on":""}" data-nh="${k}"><span class="ic">${mo?"▴":"▾"}</span>${ten} <span style="font-weight:400">(${ds.length})</span></div>${mo?`<div class="grid">${
-      ds.map(([e,j])=>`<label class="opt"><input type="checkbox" data-dm="${j}" ${cds.some(x=>khop(x,e))?"checked":""}><span>${e.ma?`<span class="ma">${esc(e.ma)} -</span>`:""}${esc(e.ten)}</span></label>`).join("")||'<span class="muted">Không có dịch vụ.</span>'}</div>`:""}</div>` }).join("");
+      ds.map(([e,j])=>`<label class="opt"><input type="checkbox" data-dm="${j}" ${cds.some(x=>khop(x,e))?"checked":""}><span>${e.ma?`<span class="ma">${esc(e.ma)} -</span>`:""}${esc(e.ten)}</span>${ttBtn(e)}</label>`).join("")||'<span class="muted">Không có dịch vụ.</span>'}</div>`:""}</div>` }).join("");
   const phai=theoNhom().map(([h,ds])=>`<div class="box"><h4>${h}</h4>${ds.map(([d,i],n)=>`<div class="it"><span>${n+1}, ${mt(d.ma,d.ten)}</span><button class="x" data-xcd="${i}" aria-label="Bỏ ${esc(d.ten)}">✖</button></div>`).join("")}</div>`).join("")
     ||'<div class="box"><h4>Dịch vụ đã chọn</h4><span class="muted">Chưa chọn dịch vụ nào.</span></div>';
   return `<div class="cols"><div><div class="box"><label class="fl" for="cdin">Tìm kiếm dịch vụ:</label>
@@ -499,7 +522,7 @@ function frame(i){
         Object.entries(LYDO).map(([v,l])=>`<option value="${v}" ${d.ly&&d.ly.loai===v?"selected":""}>${l}</option>`).join("")}</select></div></div>
       <div class="row"><label for="note-${i}">Ghi chú</label><div><input type="text" id="note-${i}" data-note="${i}" placeholder="Nhập (vd vì sao không đồng ý kết quả kiểm tra)" value="${esc((d.ly&&d.ly.ghi_chu)||"")}" style="width:100%"></div></div>
       <details class="why" data-ct="${i}" ${d.ct?"open":""}><summary>Vì sao? Căn cứ quy định và kiểm tra từng điều kiện</summary>
-        <h5>Căn cứ (nguyên văn quy định)</h5>${(r.can_cu||[]).length?r.can_cu.map(x=>{const y=canCu(x);return `<blockquote>${y.t?"“"+esc(y.t)+"”":""}<cite>${esc(y.v)}</cite>${anhCc(x)}</blockquote>`}).join(""):'<div class="muted">Không có điều kiện riêng cho dịch vụ này.</div>'}
+        <h5>Căn cứ (nguyên văn quy định)</h5>${(r.can_cu||[]).length?r.can_cu.map(x=>{const y=canCu(x);return `<blockquote>${y.t?"“"+esc(y.t)+"”":""}<cite>${esc(y.v)}${lkVb(x.muc_tra_cuu)}${lkPdf(x)}</cite>${anhCc(x)}</blockquote>`}).join(""):'<div class="muted">Không có điều kiện riêng cho dịch vụ này.</div>'}
         ${cl.length?`<h5>Kiểm tra từng điều kiện</h5><table><thead><tr><th>Điều kiện</th><th>Kết quả</th><th>Ai kiểm tra</th><th>Bằng chứng</th></tr></thead><tbody>${
           cl.map(v=>`<tr><td>${esc(v.mo_ta)}${sao((v.diem_mo_ho||[]).length?v.diem_mo_ho:null)}</td>
            <td class="r-${esc(v.ket_qua==="chua_du_du_lieu"?"chua_du":v.ket_qua)}">${KQ[v.ket_qua]||esc(v.ket_qua)}</td><td>${NGUON[v.nguon_ket_qua]?`<span class="src">${NGUON[v.nguon_ket_qua]}</span>`:"—"}</td><td>${bangChung(v)}</td></tr>`).join("")}</tbody></table>`:""}
@@ -726,7 +749,7 @@ function showSugg(inp,tatCa=false){ const b=$("sugg"), [list,by]=SUG[inp.id](), 
   b.style.top=(lenTren?r.top-4-b.offsetHeight:r.bottom+4)+"px"; }
 // vẽ dần từng đợt: danh sách mặc định có tới ~15.000 mã, vẽ hết một lúc sẽ giật
 function more(upto){ const b=$("sugg"), to=Math.min(sg.items.length,Math.max(upto,sg.shown+60));
-  b.insertAdjacentHTML("beforeend",sg.items.slice(sg.shown,to).map((e,j)=>`<div role="option" data-k="${sg.shown+j}" class="${sg.shown+j===sg.k?"on":""}"><span class="ma">${esc(e.ma||"—")}</span><span>${esc(e.ten)}</span></div>`).join("")); sg.shown=to; }
+  b.insertAdjacentHTML("beforeend",sg.items.slice(sg.shown,to).map((e,j)=>`<div role="option" data-k="${sg.shown+j}" class="${sg.shown+j===sg.k?"on":""}"><span class="ma">${esc(e.ma||"—")}</span><span>${esc(e.ten)}</span>${sg.id==="cdin"?ttBtn(e,1):""}</div>`).join("")); sg.shown=to; }
 $("sugg").addEventListener("scroll",e=>{ const b=e.target; if(sg.shown<sg.items.length&&b.scrollTop+b.clientHeight>b.scrollHeight-120) more(sg.shown+60) });
 const hideSugg=()=>{$("sugg").hidden=true};
 function pick(inp,e){ hideSugg(); inp.id==="icdin"?addIcd(e?e.ma:inp.value):addCd(inp.value,e); }
@@ -741,13 +764,13 @@ document.addEventListener("keydown",e=>{ const inp=e.target; if(!SUG[inp.id]) re
 // rê chuột: dòng dưới con trỏ sáng lên (dùng chung chỉ số với phím mũi tên), bấm là chọn
 $("sugg").addEventListener("mousemove",e=>{ const d=e.target.closest("[data-k]"); if(!d||+d.dataset.k===sg.k) return;
   sg.k=+d.dataset.k; [...$("sugg").children].forEach((x,i)=>x.classList.toggle("on",i===sg.k)); });
-$("sugg").addEventListener("mousedown",e=>{ e.preventDefault(); const d=e.target.closest("[data-k]"); if(!d) return; // kéo thanh cuộn không làm đóng danh sách
+$("sugg").addEventListener("mousedown",e=>{ e.preventDefault(); const d=e.target.closest("[data-k]"); if(!d||e.target.closest("[data-ti]")) return; // ⓘ: mở thông tin ở sự kiện click; kéo thanh cuộn không làm đóng danh sách
   const inp=$(sg.id); if(inp) pick(inp,sg.items[+d.dataset.k]); });
 document.addEventListener("focusout",e=>{ if(SUG[e.target.id]) hideSugg() });
 document.addEventListener("focusin",e=>{ if(SUG[e.target.id]&&!chanSg) showSugg(e.target) }); // bấm vào ô là hiện danh sách
 document.addEventListener("click",e=>{ if(SUG[e.target.id]&&$("sugg").hidden) showSugg(e.target) }); // ô đang focus mà danh sách đã đóng: bấm lại là mở
-document.addEventListener("mousedown",e=>{ if(e.target.closest("[data-sx]")) e.preventDefault() }); // bấm mũi tên không làm mất focus ô tìm kiếm
-addEventListener("scroll",e=>{ if(e.target!==$("sugg")) hideSugg() },true); // cuộn trong danh sách thì giữ
+document.addEventListener("mousedown",e=>{ if(e.target.closest("[data-sx],[data-ti]")||(e.target.closest("#ttp")&&!$("sugg").hidden)) e.preventDefault() }); // bấm mũi tên/ⓘ không làm mất focus ô tìm kiếm
+addEventListener("scroll",e=>{ if(e.target===$("ttp")) return; $("ttp").hidden=true; if(e.target!==$("sugg")) hideSugg() },true); // cuộn trong danh sách thì giữ
 
 // mọi thao tác trong màn hình: một bộ lắng nghe chung
 document.addEventListener("click",e=>{
@@ -792,13 +815,18 @@ document.addEventListener("input",e=>{ const t=e.target;
   if(t.dataset.note!=null) lyOf(+t.dataset.note).ghi_chu=t.value||null;
   else if(t.dataset.po||t.dataset.pf||t.dataset.xn!=null) nhapPK(t); });
 document.addEventListener("toggle",e=>{ const i=e.target.dataset&&e.target.dataset.ct; if(i!=null&&cds[+i]) cds[+i].ct=e.target.open },true); // nhớ mục "Vì sao?" đang mở qua các lần vẽ lại
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("gdp").hidden) $("gdp").hidden=true });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("gdp").hidden=true; $("ttp").hidden=true } });
 // bảng Giả định: nút ở thanh "2. Thông tin chỉ định dịch vụ" hoặc dấu * (ở lý do hay từng điều kiện)
 document.addEventListener("click",e=>{ const p=$("gdp"), t=e.target;
   const b=t.closest("[data-gd]"); if(b){ e.stopPropagation(); const hl=b.dataset.gd?b.dataset.gd.split(","):[];
     if(!p.hidden&&p._btn===b){p.hidden=true;return} openGd(b,hl); return }
   if(t.dataset.gdt){ gdTab=t.dataset.gdt; openGd(p._btn,(p.dataset.hl||"").split(",").filter(Boolean)); return }
   if(t.closest("[data-gdx]")||!t.closest("#gdp")) p.hidden=true; },true);
+
+// nút ⓘ: không thêm dịch vụ, không tích ô (preventDefault chặn label), không đóng danh sách gợi ý
+document.addEventListener("click",e=>{ const p=$("ttp"), b=e.target.closest("[data-ti]");
+  if(b){ e.preventDefault(); e.stopPropagation(); if(!p.hidden&&p._btn===b){p.hidden=true;return} const en=dm[+b.dataset.ti]; if(en) openTt(b,en); return }
+  if(e.target.closest("[data-ttx]")||!e.target.closest("#ttp")) p.hidden=true; },true);
 
 fetch("/toi").then(r=>r.json()).then(j=>{$("tk").textContent=j.tai_khoan||""}).catch(()=>{});
 $("dxuat").addEventListener("click",()=>hangLuu.catch(()=>{}).then(()=>fetch("/dang-xuat",{method:"POST"})).finally(()=>{location.href="/dang-nhap"}));

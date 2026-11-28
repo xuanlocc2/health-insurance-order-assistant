@@ -166,6 +166,7 @@ Nếu phiếu chỉ ghi "Ho, sốt 2 ngày, thở nhanh." (ca A1-06), V3 là `ch
 | Trạng thái dòng | Phù hợp quy tắc BHYT / Đủ căn cứ · bác sĩ xác nhận / Cần xem lại / Không được chi trả. Dòng chỉ khớp danh mục (không có điều kiện riêng) hiện "Có trong danh mục BHYT" | [09-spec mục 8](09-spec.md#8-đầu-ra-một-dòng), [02](02-giai-phap.md) |
 | Ô BHYT gợi ý | Phù hợp → tích; Đủ căn cứ → tích + tô màu, ô tích màu xanh ngọc tới khi bác sĩ đổi; Không được chi trả → trống; Cần xem lại → bác sĩ tự chọn | 09-spec mục 8 |
 | "Vì sao?" | Mẫu câu + nguyên văn căn cứ từ YAML, không dùng LLM. Dưới nguyên văn có ảnh cắt đúng dòng trong PDF gốc (`can_cu[].anh`, `web/can-cu/`). Checklist từng điều kiện, cột bằng chứng là **mọi** đoạn AI trích (`trich_dan` + `trich_them`), tô trong phiếu khám | 09-spec mục 8, 10 |
+| Tra cứu văn bản | Nút ⓘ nhỏ cạnh tên dịch vụ (danh sách gợi ý khi gõ, lưới nhóm) mở thông tin chung của dịch vụ: trạng thái danh mục, căn cứ, link "Đọc văn bản ↗" tới `/van-ban#<muc_tra_cuu>` và "PDF gốc tr. N ↗" (chinhphu.vn). "Vì sao?" có cùng hai link. `/van-ban`: toàn văn TT 35/2016 hợp nhất; đợt 1 có phần thân, 56 mục sửa bởi TT 39, Ghi chú, Danh mục 3, mục chưa chép trỏ PDF | [13](13-trang-tra-cuu-van-ban.md) |
 | Giả định | Lý do trên màn hình bỏ hậu tố "(cách hiểu tạm M-xx…)", thay bằng dấu * bấm được; nút "Giả định (n)" ở đầu danh sách mở bảng M-xx đang dùng / tất cả, đọc từ docs/06 qua `GET /gia-dinh`. Log vẫn giữ nguyên câu có hậu tố | [06](06-diem-mo-ho-bac-si-duyet.md) |
 | Nhắc thiếu chẩn đoán chính | Hiện trong khung Chẩn đoán ICD, không đổi trạng thái dòng (QĐ 4750) | [02](02-giai-phap.md) |
 | Bác sĩ xác nhận | Đổi ô BHYT, ghi lý do (chọn + ghi chú) ở bất kỳ dòng nào, sửa phiếu khám bằng nút "Chỉnh sửa" → "Xác nhận sửa" | [07-prd](07-prd.md) F-02, F-12, F-13 |
@@ -234,6 +235,7 @@ Không sửa nhãn cho khớp với hệ thống. Nhãn chỉ đổi khi có quy
 | [09-spec](09-spec.md) | Schema, luồng, gộp, A1, đầu ra, log, hợp đồng module | Ví dụ `cau_hoi` ở mục 2 là bản cũ, xem YAML |
 | [10-gia-dinh](10-gia-dinh.md) | Giả định GD-xx đã chốt hoặc tạm giữ | GD-10: cách đọc V3 chặt |
 | [11-tien-do](11-tien-do.md) | Tiến độ | |
+| [13-trang-tra-cuu-van-ban](13-trang-tra-cuu-van-ban.md) | Trang `/van-ban`, nút ⓘ, link từ "Vì sao?" | Đợt 1 xong 28/11, đợt 2 chưa làm |
 | [data/rules/README](../data/rules/README.md) | Ba nguyên tắc, hướng 3 lớp | Mục "Lớp 1: cấu trúc file" đã thay |
 | [data/rules/NGUON](../data/rules/NGUON.md), [AUDIT](../data/rules/AUDIT.md) | Truy nguồn từng quy tắc; kiểm tra độc lập | |
 | [eval/README](../eval/README.md) | Cách đo | |

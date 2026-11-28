@@ -1,0 +1,6 @@
+=== TRANG 51 ===
+[THÂN]
+Ghi chú:
+1. Đối với dịch vụ kỹ thuật có quy định nhiều điều kiện thanh toán có số thứ tự 1, 2, 3... tại Cột 3, quỹ bảo hiểm y tế thanh toán khi dịch vụ kỹ thuật đáp ứng tất cả các điều kiện;
+2. Đối với dịch vụ kỹ thuật có quy định nhiều điều kiện thanh toán có gạch đầu dòng (-) hoặc a), b), c)... tại Cột 3, quỹ bảo hiểm y tế thanh toán khi dịch vụ kỹ thuật đáp ứng một trong các điều kiện đó.
+[CHÚ THÍCH]
