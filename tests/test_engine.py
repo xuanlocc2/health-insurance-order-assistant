@@ -102,6 +102,12 @@ def test_gop_hoac():
     ([kq("dat"), kq("chua_du_du_lieu", None)], None),
     ([kq("chua_thay", None)], None),
     ([], None),
+    # phương án B (28/11): vế nhap dat, vế AI chưa thấy → Cần xem lại
+    ([kq("chua_thay", None), kq("dat")], XEM_LAI),
+    ([kq("chua_du_du_lieu", None), kq("dat")], None),      # chi_rule / không hỏi A1
+    ([kq("chua_thay", None), kq("khong_dat")], None),
+    ([kq("chua_thay", None), kq("chua_du_du_lieu", None)], None),
+    ([kq("chua_thay", None), kq("dat", "a1")], None),
 ])
 def test_gop_loai_tru(ves, ky):
     assert gop_loai_tru(ves) == ky
@@ -178,6 +184,22 @@ def test_loai_tru_co_a1_chi_can_xem_lai(rules):
     d = row(check(luot([PCT], lich_su=_pct_lich_su(0.4)), rules, a1))
     assert ve(d, "X1")["ket_qua"] == "dat" and ve(d, "X2")["ket_qua"] == "dat"
     assert d["trang_thai"] == XEM_LAI and d["ma_ly_do"] == "loai_tru"
+
+
+def test_loai_tru_mot_phan_can_xem_lai(rules):
+    a1 = Stub(ve={"N1": ("dat", "Theo dõi nhiễm trùng huyết")})  # AI chưa thấy X1
+    ls = [{"ma": PCT, "ngay_cach": 3, "ket_qua": 0.4}]            # X2 dat, tham chiếu M-10
+    d = row(check(luot([PCT], lich_su=ls), rules, a1))
+    assert ve(d, "X1")["ket_qua"] == "chua_thay" and ve(d, "X2")["ket_qua"] == "dat"
+    assert d["trang_thai"] == XEM_LAI and d["ma_ly_do"] == "loai_tru_mot_phan"
+    assert "Phiếu khám chưa thấy: Hết dấu hiệu chỉ định" in d["ly_do"] and d["ly_do"].endswith(HAU_TO.format("M-10"))
+    d = row(check(luot([PCT], lich_su=ls), rules, lambda req: (_ for _ in ()).throw(TimeoutError())))
+    assert d["trang_thai"] == XEM_LAI  # A1 hết giờ: cũng không bỏ qua loại trừ
+
+
+def test_loai_tru_mot_phan_khong_che_ly_do_dieu_kien(rules):
+    d = row(check(luot([PCT], lich_su=_pct_lich_su(0.4)), rules, Stub()))  # N1, X1 đều chưa thấy (như KHO-06)
+    assert d["trang_thai"] == XEM_LAI and d["ma_ly_do"] == "ve_chua_thay"
 
 
 def test_loai_tru_khong_ap_dung_khi_mot_ve_khong_dat(rules):

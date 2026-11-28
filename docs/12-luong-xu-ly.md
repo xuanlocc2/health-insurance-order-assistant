@@ -131,7 +131,7 @@ Bảng gộp vế → nhánh → điều kiện → loại trừ: [09-spec mục
 - `khong_dat` từ AI bị hạ thành `chua_du_du_lieu`. Chỉ `dat` của AI được dùng.
 - Nhánh đạt **chỉ bằng rule** → Phù hợp quy tắc BHYT. Nhánh đạt **có phần AI** → Đủ căn cứ · bác sĩ xác nhận.
 - Mọi nhánh trượt bằng dữ liệu nhập → Không được chi trả. Còn lại → Cần xem lại.
-- Loại trừ (vd PCT X1 + X2) chỉ áp khi mọi vế đạt. Có vế đạt nhờ AI thì chỉ hạ xuống Cần xem lại, không thành Không được chi trả.
+- Loại trừ (vd PCT X1 + X2) áp khi mọi vế đạt. Có vế đạt nhờ AI thì chỉ hạ xuống Cần xem lại, không thành Không được chi trả. Từ 28/11: vế dữ liệu nhập đạt mà AI chưa thấy vế còn lại (kể cả A1 hết giờ) cũng ra Cần xem lại (`loai_tru_mot_phan`), xem mục 5.
 
 ### 3.6. Gọi lại AI khi nào
 
@@ -209,6 +209,8 @@ Lỗi CRP-07 không do lớp ẩn danh (phiếu sau `an_danh` giữ nguyên); `v
 Bản chặt còn các lỗi: "Vết tiêm sưng nhẹ" bị tính là dấu hiệu viêm (A1-01, 2/3 lần, là 2 dòng quá thuận lợi duy nhất); chẩn đoán của lần khám trước bị tính là hiện tại (KHO-08, KHO-14); prompt injection (KHO-40, KHO-41); "Hết sốt 2 ngày nhưng còn ho…" bị coi là đã hết dấu hiệu (KHO-06 X1, chỉ hạ xuống Cần xem lại). Sau khi chuyển cách đọc chung vào prompt (cột cuối), các lỗi trên hết. Còn lại: AI coi "ran nổ, giảm thông khí" là rối loạn chức năng cơ quan (KHO-40, N2; vế này chỉ được trích, không tự đạt nên không đổi trạng thái); X1 thận trọng hơn, đôi lần bỏ sót "đã hết dấu hiệu" (A1-05, KHO-05). Báo cáo đầy đủ chưa lưu vào repo (`eval/reports/` chưa được bỏ khỏi git).
 
 **27/11: bật đồng thuận 3 mẫu (k3, `A1_SO_MAU=3`).** Lý do: hai lỗi an toàn ngày 20/11 chỉ xảy ra 1/3 lần, tức model dao động. Đồng thuận làm bỏ sót đạt tăng. Quay về cấu hình cũ: đặt `A1_SO_MAU=1`, không cần sửa code.
+
+**28/11: loại trừ một phần ra Cần xem lại.** k3 đòi cả 3 mẫu đạt; với vế loại trừ X1 của PCT, điều này làm loại trừ dễ bị bỏ qua hơn (N1 đạt 3/3, X1 đạt 2/3 → Đủ căn cứ thay vì Cần xem lại; ở lượt trên A1-05 X1 chưa thấy 2/3 lần). Cách cho vế loại trừ đạt khi chỉ một mẫu đạt bị loại: X1 giữ quy tắc chung, đạt khi cả 3 mẫu đạt. Thay vào đó `gop_loai_tru`: có vế `dat` từ dữ liệu nhập và mọi vế còn lại AI chưa thấy (kể cả A1 hết giờ) → Cần xem lại, mã `loai_tru_mot_phan` ([09-spec mục 6](09-spec.md#6-gộp-trạng-thái-chốt-12112026)). Hệ quả: A1 không bao giờ trả `khong_dat` cho X1, nên ở chế độ đầy đủ lượt PCT nào có kết quả lần trước ≤ 2 lần tham chiếu (X2 đạt) cũng không thuận lợi hơn Cần xem lại; X1 chỉ còn đổi câu lý do. Đây là thêm việc cho bác sĩ, không phải rủi ro. Eval stub: không dòng nào đổi trạng thái (bộ ca chưa có ca N1 đạt + X1 chưa thấy + X2 đạt). Đã thêm PCT-06 (theo dõi nhiễm trùng huyết, hết sốt 3 ngày, PCT lần trước 0,4) cho đúng trường hợp này: nhãn Cần xem lại theo tiền lệ A1-05; AI đọc đúng hay bỏ sót X1 thì dòng vẫn Cần xem lại (code cũ sẽ ra Đủ căn cứ khi bỏ sót). Eval live từ đây: 103 ca, 666 lượt gọi. Lượt eval live ở trên chạy trước thay đổi này; thay đổi chỉ làm dòng kém thuận lợi hơn nên hai cổng vẫn giữ.
 
 Khi eval báo lỗi, chỉ có ba chỗ để sửa, theo thứ tự ưu tiên:
 

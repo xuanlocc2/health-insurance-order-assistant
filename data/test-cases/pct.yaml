@@ -83,3 +83,22 @@
         - { id: X2, mo_ta: "Loại trừ: PCT ≤ 2 × tham chiếu", kiem_bang: rule, ket_qua: khong_dat, bang_chung: "2,5 > 1,0" }
   he_chi_rule: "Cần xem lại"
   diem_mo_ho: [M-08, M-10]
+
+- id: PCT-06
+  ten: "Theo dõi nhiễm trùng huyết, đã hết dấu hiệu, PCT cũ thấp — rơi vào loại trừ"
+  muc_dich: "Ca phương án B (28/11): N1 đạt, X2 đạt từ lịch sử. AI bỏ sót X1 (k3 cần cả 3 mẫu đạt) thì dòng vẫn phải Cần xem lại, không được Đủ căn cứ."
+  benh_nhan: { tuoi_thang: 60 }
+  icd: [A41.9]
+  sinh_hieu: { nhiet_do: 36.7, mach: 98, nhip_tho: 24 }
+  phieu_kham: "Tái khám sau ra viện 3 ngày, đang uống kháng sinh. Theo dõi nhiễm trùng huyết. Hết sốt 3 ngày, tỉnh táo, ăn ngủ tốt."
+  lich_su: [{ ma: "23.0130.1549", ngay_cach: 3, ket_qua: 0.4, tham_chieu_tren: 0.5, don_vi: "ng/mL" }]
+  chi_dinh: [{ ma: "23.0130.1549", ten: "Định lượng Procalcitonin" }]
+  ky_vong:
+    - ma: "23.0130.1549"
+      trang_thai: "Cần xem lại"   # như A1-05: loại trừ có vế do AI → không tự kết luận Không được chi trả
+      ve:
+        - { id: N1, mo_ta: "nhiễm trùng huyết", kiem_bang: ai, ket_qua: dat, trich_dan: "Theo dõi nhiễm trùng huyết" }
+        - { id: X1, mo_ta: "Loại trừ: hết dấu hiệu chỉ định", kiem_bang: ai, ket_qua: dat, trich_dan: "Hết sốt 3 ngày, tỉnh táo, ăn ngủ tốt" }
+        - { id: X2, mo_ta: "Loại trừ: PCT ≤ 2 × tham chiếu", kiem_bang: rule, ket_qua: dat, bang_chung: "0,4 ≤ 1,0" }
+  he_chi_rule: "Cần xem lại"
+  diem_mo_ho: [M-08, M-10, M-20]

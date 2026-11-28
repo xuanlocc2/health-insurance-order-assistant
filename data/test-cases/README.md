@@ -24,7 +24,7 @@ Dữ liệu giả, nhóm tự dựng (bắt đầu 11/11/2026), bác sĩ chưa d
 |---|---|---|---|
 | A1 seed | [a1-seed.yaml](a1-seed.yaml) | 5 | Phủ định, số trong chữ, PCT hai nhánh, điều khoản loại trừ |
 | CRP | [crp.yaml](crp.yaml) | 19 | Ngưỡng nhiệt (38,3 / 38,2 / ≤ 36), băng tuổi nhịp thở (< 2 th / 2–11 th / 1–5 tuổi / > 5 tuổi chưa có ngưỡng), nhịp tim chưa có ngưỡng, sốt theo lời kể, sinh hiệu trống, viết tắt, từ khóa bẫy, nhánh sơ sinh (rule và AI), tuổi 16, CRP theo dõi |
-| PCT | [pct.yaml](pct.yaml) | 5 | Nhiễm trùng huyết đạt, ≥ 2 cơ quan (chỉ trích, không đếm), ngoại trú thường, tần suất 48 giờ, làm lại nhưng không loại trừ |
+| PCT | [pct.yaml](pct.yaml) | 6 | Nhiễm trùng huyết đạt, ≥ 2 cơ quan (chỉ trích, không đếm), ngoại trú thường, tần suất 48 giờ, làm lại nhưng không loại trừ, rơi vào loại trừ (PCT-06, phương án B) |
 | Doppler + khác | [doppler-khac.yaml](doppler-khac.yaml) | 4 | Cùng lượt / khác lượt với siêu âm cản âm, Canxi ion hóa |
 | R1 danh mục | [r1-r2-r4.yaml](r1-r2-r4.yaml) | 6 | Không thấy, Xác minh, ca đoán sai (Vitamin D, IgE), dịch vụ ngoài danh sách |
 | R2 thẻ | (cùng file) | 5 | Hết hạn, đúng ngày hết hạn, mức hưởng 100% / 80%, thiếu thông tin thẻ |

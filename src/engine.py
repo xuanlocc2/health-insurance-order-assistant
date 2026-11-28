@@ -106,9 +106,13 @@ def gop_dieu_kien(states):
 
 
 def gop_loai_tru(ves):
-    """Chỉ áp dụng khi mọi vế dat. None = không áp dụng."""
+    """Mọi vế dat → áp dụng. Phương án B (chốt 28/11): có vế dat từ dữ liệu nhập, các vế còn lại AI chưa thấy
+    (kể cả A1 hết giờ) → Cần xem lại, không lặng lẽ bỏ qua loại trừ. None = không áp dụng."""
     if ves and all(v["ket_qua"] == "dat" for v in ves):
         return KHONG_TRA if all(v["nguon"] == "nhap" for v in ves) else XEM_LAI
+    if any(v["ket_qua"] == "dat" and v["nguon"] == "nhap" for v in ves) \
+            and all(v["ket_qua"] in ("dat", "chua_thay") for v in ves):
+        return XEM_LAI
     return None
 
 
@@ -355,9 +359,13 @@ def _ly_do_r3(dk, ds, lt_kq, lt_state, tt_dk):
     """(trạng thái, mã lý do, câu, các phần quy tắc mà kết luận dựa vào)."""
     tt = max(tt_dk, lt_state or PHU_HOP, key=NANG.get)
     moi_ap_dung = [n.get("ap_dung") for n in dk.get("nhanh") or []]
-    if lt_state and NANG[lt_state] >= NANG[tt_dk]:
-        return tt, "loai_tru", f"Có thể thuộc điều khoản không thanh toán: {dk['loai_tru'].get('mo_ta', '')}", \
-            [_nong(dk["loai_tru"]), *_dua(lt_kq)]
+    mot_phan = any(k["ket_qua"] != "dat" for _, k in lt_kq)  # phương án B: chỉ nêu khi chính nó đẩy trạng thái lên
+    if lt_state and (NANG[lt_state] > NANG[tt_dk] if mot_phan else NANG[lt_state] >= NANG[tt_dk]):
+        cau = f"Có thể thuộc điều khoản không thanh toán: {dk['loai_tru'].get('mo_ta', '')}"
+        if mot_phan:
+            cau += ". Đã có: " + "; ".join(v.get("mo_ta", "") for v, k in lt_kq if k["ket_qua"] == "dat") + \
+                   ". Phiếu khám chưa thấy: " + "; ".join(v.get("mo_ta", "") for v, k in lt_kq if k["ket_qua"] != "dat")
+        return tt, "loai_tru_mot_phan" if mot_phan else "loai_tru", cau, [_nong(dk["loai_tru"]), *_dua(lt_kq)]
     if not ds:
         return tt, "khong_nhanh", "Không có nhánh điều kiện áp dụng cho tuổi này", moi_ap_dung
     if tt_dk in (PHU_HOP, DU_CAN_CU):

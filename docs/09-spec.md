@@ -167,7 +167,7 @@ Không được chi trả > Cần xem lại > Đủ căn cứ · bác sĩ xác n
 | Mọi nhánh trượt | Không được chi trả |
 | Còn lại | Cần xem lại |
 
-**Loại trừ** chỉ áp dụng khi **mọi** vế `dat`: tất cả từ `nhap` → Không được chi trả; có vế từ `a1` → Cần xem lại. Có vế khác `dat` → loại trừ không áp dụng. Trạng thái = nặng nhất(điều kiện, loại trừ).
+**Loại trừ** áp dụng khi **mọi** vế `dat`: tất cả từ `nhap` → Không được chi trả; có vế từ `a1` → Cần xem lại. **Loại trừ một phần (chốt 28/11/2026):** có vế `dat` từ `nhap` và mọi vế còn lại `chua_thay` (AI chưa thấy, kể cả A1 hết giờ) → Cần xem lại, mã lý do `loai_tru_mot_phan`; lý do này chỉ nêu khi chính nó đẩy trạng thái lên, nếu không thì giữ lý do của điều kiện. Các trường hợp còn lại (vd có vế `khong_dat` hoặc `chua_du_du_lieu`, hay không vế nào `dat` từ `nhap`) → loại trừ không áp dụng. Trạng thái = nặng nhất(điều kiện, loại trừ).
 
 **Hệ chỉ-rule** (`he_chi_rule` trong ca test, để đo giá trị A1): chạy cùng thuật toán nhưng không có A1; vế `ai_doc` = `chua_du_du_lieu`, riêng nhánh có cả vế rule thì vế `ai_doc` được bỏ qua. Sinh bằng máy, không viết tay.
 
@@ -230,6 +230,7 @@ Không được chi trả > Cần xem lại > Đủ căn cứ · bác sĩ xác n
 | `ve_chua_du` | "Chưa đủ dữ liệu cho vế '{mo_ta}'" |
 | `khong_nhanh` | "Không có nhánh điều kiện áp dụng cho tuổi này" |
 | `loai_tru` | "Có thể thuộc điều khoản không thanh toán: {mo_ta}" |
+| `loai_tru_mot_phan` | "Có thể thuộc điều khoản không thanh toán: {mo_ta}. Đã có: {các vế dat}. Phiếu khám chưa thấy: {các vế còn lại}" |
 
 Kết luận dựa trên giá trị `tu_dung` → thêm hậu tố cố định: "(cách hiểu tạm {M-xx}, chưa được bác sĩ duyệt)".
 
