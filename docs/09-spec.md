@@ -213,7 +213,7 @@ Không được chi trả > Cần xem lại > Đủ căn cứ · bác sĩ xác n
   "can_cu": [ ... ], "phien_ban_rule": "..." }
 ```
 
-**Ô BHYT gợi ý:** Phù hợp → `tich`; đủ căn cứ → `tich` + `to_mau`; Không được chi trả → `trong`; Cần xem lại → `null` (bác sĩ tự chọn). Ba dòng `if` trong code; đổi khi có câu trả lời phiếu hỏi câu 10.
+**Ô BHYT gợi ý:** Phù hợp → `tich`; đủ căn cứ → `tich` + `to_mau`; Không được chi trả → `trong`; Cần xem lại → `null` (bác sĩ tự chọn). Ba dòng `if` trong code; đổi khi có câu trả lời phiếu hỏi câu 10. Màn hình (27/11): ô tích sẵn của dòng "Đủ căn cứ" mà bác sĩ chưa đổi có **màu tích riêng** (xanh ngọc, `--ai-tick`), kèm chú thích; bác sĩ tích hoặc bỏ lại thì thành ô thường.
 
 **Lý do:** lấy từ bước nặng nhất, theo thứ tự R2 → R1 → R4/tần suất → R3. Mẫu câu (không LLM):
 

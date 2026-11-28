@@ -25,6 +25,7 @@
   /* 4 trạng thái: chữ / nền */
   --ok: #1e7e34; --ok-bg: #e3f4e7;  /* Phù hợp quy tắc BHYT */
   --cc: #1d5fc4; --cc-bg: #e6effc;  /* Đủ căn cứ · bác sĩ xác nhận */
+  --ai-tick: #0e8a7e;       /* ô BHYT hệ thống tích sẵn theo căn cứ AI đọc, bác sĩ chưa đổi */
   --rv: #b35c00; --rv-bg: #fdf0d9;  /* Cần xem lại */
   --no: #d0021b; --no-bg: #fde6e4;  /* Không được chi trả */
   --hl: #fff1a8; --tag: #6941c6; --tag-bg: #f3eeff;
@@ -39,6 +40,8 @@ button:disabled{opacity:.5;cursor:default}
 input[type=text],input[type=number],select,textarea{border:1px solid #ccc;border-radius:2px;padding:5px 8px;background:#fff;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#66afe9;box-shadow:0 0 0 2px rgba(102,175,233,.25)}
 input[type=checkbox]{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:var(--blue)}
+input[type=checkbox].ai-tick{accent-color:var(--ai-tick)}
+.ai-tick-lg{display:inline-block;width:10px;height:10px;background:var(--ai-tick);border-radius:2px;vertical-align:baseline}
 input[type=number]{-moz-appearance:textfield} input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 a,.lk{color:var(--link);cursor:pointer;text-decoration:none;background:none;border:0;padding:0}
 a:hover,.lk:hover{text-decoration:underline}
@@ -280,6 +283,9 @@ const laDo=()=>!!cur()?.do_luong, laTuTra=()=>cur()?.che_do==="tu_tra";
 // ô BHYT gợi ý: ưu tiên o_bhyt_goi_y của engine (spec §8), dự phòng theo trạng thái
 const gy = r => r.o_bhyt_goi_y !== undefined ? r.o_bhyt_goi_y : ({ok:"tich",cc:"tich",rv:null,no:"trong"})[stOf(r)];
 const chonOf = i => cds[i].chon ?? gy(res.dong[i])==="tich";
+// ô tích sẵn vì AI đọc đủ căn cứ, bác sĩ chưa đụng tới: màu riêng; bác sĩ tích/bỏ lại thì thành ô thường
+const AI_TICK = ' class="ai-tick" title="Hệ thống tích sẵn theo căn cứ AI đọc từ phiếu khám. Bác sĩ xem trích dẫn rồi xác nhận."';
+const aiTick = i => { const r=res&&res.dong[i]; return r&&cds[i].chon==null&&stOf(r)==="cc"?AI_TICK:""; };
 const lyOf = i => cds[i].ly ??= {loai:null,ghi_chu:null};
 const trichOf = r => (r.checklist||[]).flatMap(v=>[v.trich_dan,...(v.trich_them||[])]).filter(Boolean); // mọi đoạn AI dẫn làm căn cứ
 const NGUON = {nhap:"Dữ liệu nhập", a1:"AI đọc phiếu"};
@@ -478,12 +484,12 @@ function frame(i){
   const d=cds[i], r=res&&res.dong[i], ma=(r&&r.ma)||d.ma||"— chưa có mã";
   if(!r) return `<div class="fr" id="fr-${i}"><div class="frh"><span class="t">${esc(ma)} - ${esc(d.ten)}</span><span class="badge s-na">${dang?"Đang kiểm tra…":"Chưa kiểm tra"}</span></div></div>`;
   const k=stOf(r), mo=moOf(d,r), chon=chonOf(i), g=gy(r), cl=r.checklist||[], h=highlight(sent.phieu_kham,trichOf(r));
-  const goiY=g==="tich"?"Hệ thống tích sẵn":g==="trong"?"Hệ thống để trống":"Bác sĩ tự chọn";
+  const goiY=g==="tich"?(k==="cc"?"Hệ thống tích sẵn theo căn cứ AI đọc":"Hệ thống tích sẵn"):g==="trong"?"Hệ thống để trống":"Bác sĩ tự chọn";
   const doi=g!=null&&chon!==(g==="tich");
   return `<div class="fr" id="fr-${i}"><div class="frh" data-fr="${i}"><span class="t">${esc(ma)} - ${esc(r.ten||d.ten)}</span><span class="badge s-${k}">${esc(nhan(r))}</span><span class="car">${mo?"▴":"▾"}</span></div>${mo?`
     <div class="frb">
       <div class="row"><div class="lb">Kết quả kiểm tra BHYT</div><div>${lyDoHtml(r.ly_do)}</div></div>
-      <div class="row"><label for="cb-${i}">Dịch vụ đủ điều kiện thanh toán BHYT</label><div><input type="checkbox" id="cb-${i}" data-cb="${i}" ${chon?"checked":""}> <span class="muted">${goiY}${doi?" · bác sĩ đã đổi":""}</span></div></div>
+      <div class="row"><label for="cb-${i}">Dịch vụ đủ điều kiện thanh toán BHYT</label><div><input type="checkbox" id="cb-${i}" data-cb="${i}"${aiTick(i)} ${chon?"checked":""}> <span class="muted">${goiY}${doi?" · bác sĩ đã đổi":""}</span></div></div>
       <div class="row"><label for="ly-${i}">Lý do</label><div><select id="ly-${i}" data-ly="${i}"><option value="">Không bắt buộc</option>${
         Object.entries(LYDO).map(([v,l])=>`<option value="${v}" ${d.ly&&d.ly.loai===v?"selected":""}>${l}</option>`).join("")}</select></div></div>
       <div class="row"><label for="note-${i}">Ghi chú</label><div><input type="text" id="note-${i}" data-note="${i}" placeholder="Nhập (vd vì sao không đồng ý kết quả kiểm tra)" value="${esc((d.ly&&d.ly.ghi_chu)||"")}" style="width:100%"></div></div>
@@ -499,10 +505,10 @@ function frame(i){
 function trang2(){
   const nhom=theoNhom(), loi=String((res&&res.a1&&res.a1.loi)||"").startsWith("a1_")?res.a1.loi:null, ng=gdDung().length;
   const trai=nhom.map(([h,ds])=>`<div class="box o"><h4>${h}</h4>${ds.map(([d,i],n)=>{ const r=res&&res.dong[i];
-      return `<div class="it2"><input type="checkbox" data-cb="${i}" ${r&&chonOf(i)?"checked":""} ${r?"":"disabled"} aria-label="Tính BHYT ${esc(d.ten)}">
+      return `<div class="it2"><input type="checkbox" data-cb="${i}"${aiTick(i)} ${r&&chonOf(i)?"checked":""} ${r?"":"disabled"} aria-label="Tính BHYT ${esc(d.ten)}">
         <div><a data-go="${i}">${n+1}, ${mt((r&&r.ma)||d.ma,d.ten)}</a>${r?` <span class="st t-${stOf(r)}">(${esc(nhan(r))}. Xem chi tiết <a data-go="${i}"><u>tại đây</u></a>)</span>`:""}</div>
         <button class="x" data-xcd="${i}" aria-label="Bỏ ${esc(d.ten)}">✖</button></div>`}).join("")}</div>`).join("");
-  return `<div class="cols2"><div><div class="alert">Lưu ý: Tích chọn với các dịch vụ đủ điều kiện thanh toán BHYT</div>${trai||'<div class="box muted">Chưa có dịch vụ.</div>'}</div>
+  return `<div class="cols2"><div><div class="alert">Lưu ý: Tích chọn với các dịch vụ đủ điều kiện thanh toán BHYT${res&&res.dong.some(r=>stOf(r)==="cc")?'<br><span class="muted"><span class="ai-tick-lg"></span> Ô tích màu xanh ngọc: hệ thống tích sẵn theo căn cứ AI đọc từ phiếu khám, bác sĩ xem trích dẫn rồi xác nhận.</span>':""}</div>${trai||'<div class="box muted">Chưa có dịch vụ.</div>'}</div>
     <div class="frm corner">
       <div class="bar1">1. Thông tin chung</div>
       <div class="row"><label for="icdin">Chẩn đoán/ Lịch sử lâm sàng <i>*</i></label><div>${chipIcd()}

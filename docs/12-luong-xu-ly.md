@@ -164,7 +164,7 @@ Nếu phiếu chỉ ghi "Ho, sốt 2 ngày, thở nhanh." (ca A1-06), V3 là `ch
 | Phần | Nội dung | Chi tiết |
 |---|---|---|
 | Trạng thái dòng | Phù hợp quy tắc BHYT / Đủ căn cứ · bác sĩ xác nhận / Cần xem lại / Không được chi trả. Dòng chỉ khớp danh mục (không có điều kiện riêng) hiện "Có trong danh mục BHYT" | [09-spec mục 8](09-spec.md#8-đầu-ra-một-dòng), [02](02-giai-phap.md) |
-| Ô BHYT gợi ý | Phù hợp → tích; Đủ căn cứ → tích + tô màu; Không được chi trả → trống; Cần xem lại → bác sĩ tự chọn | 09-spec mục 8 |
+| Ô BHYT gợi ý | Phù hợp → tích; Đủ căn cứ → tích + tô màu, ô tích màu xanh ngọc tới khi bác sĩ đổi; Không được chi trả → trống; Cần xem lại → bác sĩ tự chọn | 09-spec mục 8 |
 | "Vì sao?" | Mẫu câu + nguyên văn căn cứ từ YAML, không dùng LLM. Checklist từng điều kiện, cột bằng chứng là **mọi** đoạn AI trích (`trich_dan` + `trich_them`), tô trong phiếu khám | 09-spec mục 8, 10 |
 | Giả định | Lý do trên màn hình bỏ hậu tố "(cách hiểu tạm M-xx…)", thay bằng dấu * bấm được; nút "Giả định (n)" ở đầu danh sách mở bảng M-xx đang dùng / tất cả, đọc từ docs/06 qua `GET /gia-dinh`. Log vẫn giữ nguyên câu có hậu tố | [06](06-diem-mo-ho-bac-si-duyet.md) |
 | Nhắc thiếu chẩn đoán chính | Hiện trong khung Chẩn đoán ICD, không đổi trạng thái dòng (QĐ 4750) | [02](02-giai-phap.md) |
