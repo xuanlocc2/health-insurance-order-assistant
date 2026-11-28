@@ -444,10 +444,11 @@ def chay_luot(luot, rules, check, a1fn, resp_sink):
              "tok_vao": None, "tok_ra": None, "trich": None, "trich_bo": None}
     raw = cap.get("res")
     if resp_sink:  # live: đếm trên đầu ra thô của model
-        r = resp_sink[-1]
-        u = getattr(r, "usage", None)
-        if u is not None:
-            visit["tok_vao"], visit["tok_ra"] = u.prompt_tokens, u.completion_tokens
+        # k3: cộng token mọi mẫu; lần gọi hết giờ không trả usage nên không được tính
+        us = [u for x in resp_sink if (u := getattr(x, "usage", None)) is not None]
+        if us:
+            visit["tok_vao"], visit["tok_ra"] = sum(u.prompt_tokens for u in us), sum(u.completion_tokens for u in us)
+        r = resp_sink[-1]  # trích dẫn: vẫn đếm trên một mẫu
         try:
             raw = json.loads(r.choices[0].message.content)
         except Exception:
@@ -530,14 +531,15 @@ def main(argv=None):
 
     live_fn, sink = None, []
     if a.a1 == "live":
-        from src.app import load_env
+        from src.app import load_env, so_mau_a1
         load_env()
         model, key = os.environ.get("OPENAI_MODEL"), os.environ.get("OPENAI_API_KEY")
         if not model or not key:
             sys.exit("Cần OPENAI_API_KEY và OPENAI_MODEL (env hoặc .env).")
-        n = uoc_tinh_goi(cases, rules) * a.lan
+        so_mau = so_mau_a1()
+        n = uoc_tinh_goi(cases, rules) * a.lan * so_mau
         print(f"Ước tính {n} lần gọi OpenAI (model {model}, effort {os.environ.get('A1_REASONING_EFFORT') or 'mặc định'}, "
-              f"{len(cases)} ca × {a.lan} lần, "
+              f"{len(cases)} ca × {a.lan} lần × {so_mau} mẫu đồng thuận, "
               f"timeout {os.environ.get('A1_TIMEOUT_S') or 8}s).", file=sys.stderr)
         if not a.yes:
             sys.exit("Thêm --yes để chạy thật.")
@@ -548,9 +550,9 @@ def main(argv=None):
         khoang = ts.get("khoang_hop_le")
         if isinstance(khoang, dict) and "gia_tri" in khoang:  # như src/app.py
             khoang = khoang["gia_tri"]
-        live_fn = make_live(model, float(os.environ.get("A1_TIMEOUT_S") or 8), khoang,
+        live_fn = make_live(model, float(os.environ.get("A1_TIMEOUT_S") or 8), khoang, so_mau=so_mau,
                             **({"reasoning_effort": effort} if effort else {}))
-        meta["model"] = model + (f", reasoning_effort={effort}" if effort else "")
+        meta["model"] = model + (f", reasoning_effort={effort}" if effort else "") + f", so_mau={so_mau}"
     else:
         meta["ghi_chu"].append("Stub: vế AI và số liệu sinh từ chính nhãn (ky_vong, a1_gia_lap) — đo engine, không đo LLM.")
 

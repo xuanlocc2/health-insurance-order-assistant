@@ -72,7 +72,7 @@ bhyt-order-assistant/
 |---|---|
 | `data/rules/dieu-kien.yaml` | Nguồn duy nhất của điều kiện thanh toán. `cau_hoi` của vế `ai_doc` chỉ viết gần nguyên văn văn bản + phần riêng của vế đó; cách đọc dùng chung (mức chắc chắn, thời điểm, mức cụ thể) nằm trong prompt. Sửa xong chạy `python data/rules/check_rules.py`. Mọi thay đổi trong `data/rules/` đổi `phien_ban_rule` (hash cả thư mục) |
 | `src/a1.py` | `SYSTEM_PROMPT` có 15 quy tắc; 13–15 là cách đọc chung. Sửa prompt hay câu hỏi → **phải chạy eval live** để so (xem dưới). File dùng xuống dòng CRLF: script sửa tự động phải giữ CRLF |
-| `src/an_danh.py` | Ẩn tên, SĐT, số thẻ, mã BN, email, ngày sinh, địa chỉ có nhãn trong phiếu khám **trước khi gửi OpenAI** (A1 và A3, kèm `store=False`). Lọc theo mẫu, không bắt được mọi cách viết. Sửa xong chạy `tests/test_an_danh.py`: số lâm sàng và 102 phiếu mẫu phải giữ nguyên |
+| `src/an_danh.py` | Ẩn tên, SĐT, số thẻ, mã BN, email, ngày sinh, địa chỉ có nhãn trong phiếu khám **trước khi gửi OpenAI** (A1 và A3, kèm `store=False`). Lọc theo mẫu, không bắt được mọi cách viết. Sửa xong chạy `tests/test_an_danh.py`: số lâm sàng và 103 phiếu mẫu phải giữ nguyên |
 | `src/engine.py` | Bảng gộp trạng thái ở 09-spec mục 6. Câu lý do sinh từ mẫu, không dùng LLM; hậu tố "(cách hiểu tạm M-xx, chưa được bác sĩ duyệt)" do engine nối và được lưu nguyên trong log |
 | `src/app.py` | Nhớ câu trả lời AI theo phiếu khám + nội dung câu hỏi, lưu qua `src/luu_tru.py` (có `DATABASE_URL` thì ở Neon, không có thì trong bộ nhớ và mất khi khởi động lại). `doc_ai=false` = chỉ chạy lại rule. `A1_MODE` = `live` / `stub` / `off`; `LQ_MODE` (A3) tắt mặc định, không bật cho người dùng |
 | `docs/06-diem-mo-ho-bac-si-duyet.md` | Endpoint `/gia-dinh` đọc thẳng các dòng bảng bắt đầu bằng `\| M-` (cột: mã, câu hỏi, vì sao, cách hiểu tạm, bác sĩ trả lời). **Giữ đúng định dạng bảng** khi sửa |
@@ -90,9 +90,9 @@ python eval/run_eval.py --cases "data/test-cases/*.yaml" "data/eval/*.yaml"   # 
 sed -n '/<script>/,/<\/script>/p' web/index.html | sed '1d;$d' > /tmp/chk.js && node --check /tmp/chk.js
 ```
 
-**Eval live (gọi OpenAI thật, tốn tiền, ~219 lượt gọi, ~15–20 phút):** chạy mỗi khi đổi prompt hoặc `cau_hoi`.
+**Eval live (gọi OpenAI thật, tốn tiền, ~666 lượt gọi = 222 × 3 mẫu đồng thuận `A1_SO_MAU=3`, ~15–20 phút):** chạy mỗi khi đổi prompt hoặc `cau_hoi`. Hai biến đầu lệnh là cấu hình máy chủ (docs/12 mục 5); nếu `.env` không đặt hai biến này, thiếu thì chạy effort mặc định, timeout 8 giây và kết quả không so được với các lượt trước. Bỏ `--yes` để xem trước số lượt gọi và cấu hình.
 ```bash
-python eval/run_eval.py --a1 live --lan 3 --yes --cases "data/test-cases/*.yaml" "data/eval/*.yaml" --out eval/reports/<ten>.md
+A1_REASONING_EFFORT=low A1_TIMEOUT_S=20 python eval/run_eval.py --a1 live --lan 3 --yes --cases "data/test-cases/*.yaml" "data/eval/*.yaml" --out eval/reports/<ten>.md
 ```
 Hai chỉ số phải bằng 0: **dòng quá thuận lợi** và **vế AI đạt sai**. Kết quả các lần trước: bảng ở docs/12 mục 5 (bản 16/11: quá thuận lợi 0, đạt sai 3, khớp trạng thái dòng 99,6%). `eval/reports/` chưa nằm trong `.gitignore`.
 

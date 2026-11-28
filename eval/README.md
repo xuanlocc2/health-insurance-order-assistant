@@ -9,7 +9,7 @@ python eval/run_eval.py                                  # stub, data/test-cases
 python eval/run_eval.py --lan 2 --cases "data/test-cases/*.yaml" "data/eval/*.yaml"
 python eval/run_eval.py --rules tests/fixtures/rules     # khi data/rules chưa có
 python eval/run_eval.py --a1 live --lan 3                # chỉ in ước tính số lần gọi, rồi dừng
-python eval/run_eval.py --a1 live --lan 3 --yes          # gọi OpenAI thật, TỐN TIỀN
+A1_REASONING_EFFORT=low A1_TIMEOUT_S=20 python eval/run_eval.py --a1 live --lan 3 --yes   # gọi OpenAI thật, TỐN TIỀN; cấu hình như máy chủ
 pytest eval/test_report.py                               # unit test các hàm chỉ số
 ```
 
@@ -22,7 +22,7 @@ pytest eval/test_report.py                               # unit test các hàm c
 | `--out` | Đường dẫn `.md`; `.json` cùng tên chứa chỉ số + toàn bộ bản ghi. Mặc định `eval/reports/<thời gian>.md`. |
 | `--yes` | Bắt buộc ở chế độ live. |
 
-Chế độ live đọc từ biến môi trường hoặc `.env`: `OPENAI_API_KEY`, `OPENAI_MODEL` (bắt buộc), `A1_TIMEOUT_S` (mặc định 8), `A1_REASONING_EFFORT`. Muốn có chi phí ước tính thì đặt thêm `EVAL_PRICE_IN_PER_1M`, `EVAL_PRICE_OUT_PER_1M` (USD / 1 triệu token).
+Chế độ live đọc từ biến môi trường hoặc `.env`: `OPENAI_API_KEY`, `OPENAI_MODEL` (bắt buộc), `A1_TIMEOUT_S` (mặc định 8), `A1_REASONING_EFFORT`, `A1_SO_MAU` (mặc định 3: mỗi lượt gọi 3 lần song song, gộp đồng thuận; số lượt gọi ước tính đã nhân theo số này). Muốn có chi phí ước tính thì đặt thêm `EVAL_PRICE_IN_PER_1M`, `EVAL_PRICE_OUT_PER_1M` (USD / 1 triệu token).
 
 ## Chỉ số và mục tiêu
 
